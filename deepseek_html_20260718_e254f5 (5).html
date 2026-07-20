@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biology & Geology Question Bank – 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+            background: #f2f6fc;
+            color: #1a2634;
+            padding: 18px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 28px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+        }
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #e2eaf1;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .main-header h1 {
+            font-size: 2rem;
+            color: #0b3b5c;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .main-header h1 span {
+            background: #1d3557;
+            color: #fff;
+            font-size: 1rem;
+            padding: 2px 16px;
+            border-radius: 40px;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+        .header-badge {
+            text-align: left;
+        }
+        .header-badge .name {
+            font-weight: 700;
+            color: #0b3b5c;
+            font-size: 1.1rem;
+        }
+        .header-badge .school {
+            font-size: 0.9rem;
+            color: #3d5a73;
+        }
+        .header-badge .phone {
+            direction: ltr;
+            unicode-bidi: plaintext;
+            background: #1d3557;
+            color: #fff;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            background: #f8fafc;
+            border-radius: 60px;
+            padding: 14px 28px;
+            margin-bottom: 28px;
+            border: 1px solid #dee7f0;
+        }
+        .stats-grid .stat-item {
+            font-size: 0.95rem;
+        }
+        .stats-grid .stat-item strong {
+            color: #0b3b5c;
+            font-weight: 700;
+        }
+        .stats-grid .stat-item .num {
+            background: #1d3557;
+            color: #fff;
+            padding: 0 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 4px;
+        }
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 20px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+        .filter-section input,
+        .filter-section select {
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: 1.5px solid #d5dfe9;
+            background: #ffffff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.2s;
+            flex: 1 1 220px;
+            min-width: 160px;
+        }
+        .filter-section input:focus,
+        .filter-section select:focus {
+            outline: none;
+            border-color: #2a9d8f;
+            box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.15);
+        }
+        .filter-section .clear-btn {
+            background: #eef2f7;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1d3557;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .filter-section .clear-btn:hover {
+            background: #d5dfe9;
+        }
+        .q-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 22px 26px;
+            margin-bottom: 22px;
+            border: 1px solid #e9eff5;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+        .q-card:hover {
+            border-color: #c4d4e5;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 0.8rem;
+            color: #4a5f73;
+            margin-bottom: 8px;
+        }
+        .q-meta .exam-tag {
+            background: #e2eaf1;
+            padding: 0 16px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .q-meta .qnum-tag {
+            background: #d4e0ea;
+            padding: 0 14px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .q-meta .type-tag {
+            background: #d9e6d6;
+            padding: 0 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 500;
+            margin: 6px 0 14px 0;
+            line-height: 1.8;
+            color: #0b2b3d;
+        }
+        .answer-block {
+            background: #f2f8ff;
+            border-radius: 18px;
+            padding: 16px 22px;
+            border-right: 6px solid #2a9d8f;
+            margin: 8px 0 4px 0;
+        }
+        .answer-block .ans-label {
+            font-weight: 700;
+            color: #0b3b5c;
+            font-size: 0.9rem;
+        }
+        .answer-block .ans-text {
+            font-weight: 600;
+            color: #1a6d5e;
+            font-size: 1.05rem;
+        }
+        .explain-block {
+            background: #fafcfd;
+            padding: 14px 20px;
+            border-radius: 14px;
+            margin-top: 12px;
+            border: 1px solid #e6edf4;
+            font-size: 0.97rem;
+            line-height: 1.8;
+            color: #1f2e3f;
+        }
+        .explain-block strong {
+            color: #0b3b5c;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6a7f93;
+            font-size: 1.1rem;
+        }
+        .empty-state .big-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 2px solid #e2eaf1;
+        }
+        .footer .name {
+            font-weight: 700;
+            color: #0b3b5c;
+            font-size: 1.1rem;
+        }
+        .footer .title {
+            color: #2c3e50;
+        }
+        .footer .phone-badge {
+            direction: ltr;
+            unicode-bidi: plaintext;
+            background: #1d3557;
+            color: #fff;
+            padding: 6px 28px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .footer .copy {
+            font-size: 0.8rem;
+            color: #6a7f93;
+            margin-top: 16px;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 16px 14px; }
+            .main-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .main-header h1 { font-size: 1.6rem; }
+            .stats-grid { border-radius: 28px; padding: 12px 18px; gap: 6px 18px; }
+            .filter-section input, .filter-section select { flex: 1 1 100%; }
+            .q-card { padding: 16px 16px; }
+            .answer-block { padding: 12px 16px; }
+        }
+        @media (max-width: 480px) {
+            .main-header h1 { font-size: 1.3rem; }
+            .q-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+
+    <header class="main-header">
+        <h1>🧬 Question Bank <span>2025</span></h1>
+        <div class="header-badge">
+            <div class="name">Mahmoud El-Sabbagh</div>
+            <div class="school">Senior Biology & Science Teacher — Omar El-Farouk Language School, Zagazig</div>
+            <div class="phone">📱 01222914536</div>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-item"><strong>📚 Total Answered Questions:</strong> <span class="num" id="totalCount">396</span></div>
+        <div class="stat-item"><strong>📂 Exam Models:</strong> 12</div>
+    </div>
+
+    <div class="filter-section">
+        <input type="text" id="searchInput" placeholder="🔍 Search for a question, keyword, or exam..." />
+        <select id="examFilter">
+            <option value="all">📂 All Exams</option>
+            <option value="practice 1">Practice Test (1)</option>
+            <option value="practice 2">Practice Test (2)</option>
+            <option value="practice 3">Practice Test (3)</option>
+            <option value="practice 4">Practice Test (4)</option>
+            <option value="practice 5">Practice Test (5)</option>
+            <option value="practice 6">Practice Test (6)</option>
+            <option value="practice 7">Practice Test (7)</option>
+            <option value="mock 1">Mock Exam (1)</option>
+            <option value="mock 2">Mock Exam (2)</option>
+            <option value="mock 3">Mock Exam (3)</option>
+            <option value="mock 4">Mock Exam (4)</option>
+            <option value="mock 5">Mock Exam (5)</option>
+        </select>
+        <button class="clear-btn" id="clearFilters">✖ Clear Filters</button>
+    </div>
+
+    <div id="questionsContainer">
+        <!-- Rendered by JavaScript -->
+    </div>
+
+    <footer class="footer">
+        <div class="name">Mahmoud El-Sabbagh</div>
+        <div class="title">Senior Biology & Science Teacher — Omar El-Farouk Language School, Zagazig</div>
+        <div class="phone-badge">📱 01222914536</div>
+        <div class="copy">All Rights Reserved © 2025 — Interactive Question Bank</div>
+    </footer>
+</div>
+
+<script>
+    // ================================================================
+    //  DATA: 396 answered questions (all clear questions)
+    //  Questions with unclear images were removed
+    // ================================================================
+
+    const questionsData = [
+        // ---------- PRACTICE TEST (1) ----------
+        { exam: "Practice Test (1)", qnum: 1, text: "What is the type of support that protects the aerial parts of the plant from drought?", answer: "c) Deposition of cutin on the leaf epidermis", explanation: "Cutin is a waxy, hydrophobic substance deposited on the outer walls of epidermal cells, forming a waterproof layer (cuticle) that protects aerial parts from water loss and drought." },
+        { exam: "Practice Test (1)", qnum: 2, text: "Which of the following skeleton structures are directly connected to its vertebral column?", answer: "b) Thoracic cage and skull", explanation: "Both the skull (cranium) and the thoracic cage (ribs and sternum) are directly articulated with the vertebral column. The skull connects at the atlas (C1), and ribs connect to thoracic vertebrae." },
+        { exam: "Practice Test (1)", qnum: 3, text: "Which of the following is NOT one the roles of the skeleton in movement?", answer: "d) Moving bones when muscles contract", explanation: "The skeleton does NOT move bones; muscles contract and pull on bones to create movement. The skeleton provides support, attachment sites, and leverage." },
+        { exam: "Practice Test (1)", qnum: 4, text: "Which of the following proteins form the dark bands of the myofibrils?", answer: "c) Myosin and actin", explanation: "Dark bands (A-bands) of myofibrils contain both thick myosin filaments and overlapping thin actin filaments, creating the dark appearance." },
+        { exam: "Practice Test (1)", qnum: 5, text: "Which of the following substances is not secreted by mucus membrane lining the duodenum?", answer: "a) Digested food", explanation: "The mucus membrane of the duodenum secretes mucus, digestive enzymes (enterokinase, etc.), and hormones (secretin, cholecystokinin). Digested food is NOT secreted; it is the product of digestion." },
+        { exam: "Practice Test (1)", qnum: 6, text: "Which of the following is NOT one of the effects of LH on human female's ovary?", answer: "c) Release of mature ovum into the oviduct", explanation: "LH surge causes ovulation (release of the ovum), development of corpus luteum from Graafian follicle, and ovum maturation. The release into the oviduct is a result of ovulation, not a direct effect." },
+        { exam: "Practice Test (1)", qnum: 7, text: "What is the type of hormonal abnormality illustrated in the provided figure?", answer: "b) Exophthalmic goiter", explanation: "Exophthalmic goiter (Graves' disease) is characterized by an enlarged thyroid gland with protruding eyes (exophthalmos), caused by hyperthyroidism." },
+        { exam: "Practice Test (1)", qnum: 8, text: "Which of the following is NOT an explanation for the low reproductive capacity in human?", answer: "b) Because of being unisexual and warm-blooded mammal", explanation: "Being unisexual does NOT explain low reproductive capacity. The main reasons are: long lifespan, providing care to offspring, complex organisms, and free-living nature." },
+        { exam: "Practice Test (1)", qnum: 9, text: "What is he structure formed when a cell surrounds itself by a chitinous coat and divides within this coat by many times by mitosis?", answer: "c) Cyst", explanation: "A cyst is formed when a cell surrounds itself with a chitinous coat and divides repeatedly by mitosis, producing a resistant structure for survival." },
+        { exam: "Practice Test (1)", qnum: 11, text: "Which of the following is applied to asexual reproduction of plasmodium inside human red blood cells?", answer: "b) Starts and ends by merozoites", explanation: "Asexual reproduction of Plasmodium in human RBCs involves the schizogony cycle where merozoites enter RBCs, multiply, and produce more merozoites." },
+        { exam: "Practice Test (1)", qnum: 12, text: "Which of the following best describes the two terms androecium and stamens in the flower structure respectively?", answer: "c) A whorl and its leaflets", explanation: "Androecium is the collective term for all stamens in a flower. Stamens are the individual leaflets that make up the androecium whorl." },
+        { exam: "Practice Test (1)", qnum: 13, text: "How many and what is the type of cells produced from each primary spermatocyte when it divides by meiosis?", answer: "b) Four spermatids", explanation: "Each primary spermatocyte (2n) undergoes meiosis to produce four haploid spermatids (n). Spermatids then differentiate into spermatozoa." },
+        { exam: "Practice Test (1)", qnum: 15, text: "Which of the following white blood cells are not classified as granulocytes?", answer: "c) B cells", explanation: "B cells are agranulocytes (lack visible granules in cytoplasm). Basophils, neutrophils, and mast cells contain granules." },
+        { exam: "Practice Test (1)", qnum: 16, text: "Which of the following is not involved in the 2nd line of defense in human?", answer: "a) T lymphocytes and Plasma cells", explanation: "T lymphocytes and Plasma cells are part of the 3rd line (specific/adaptive immunity). The 2nd line includes interferons, inflammation, NK cells, neutrophils, monocytes, and macrophages." },
+        { exam: "Practice Test (1)", qnum: 17, text: "Which of the following is/are the immune mechanism(s) of macrophages against pathogens?", answer: "d) Engulfing pathogens and offering their antigens to the specialized immune cells", explanation: "Macrophages perform phagocytosis and act as antigen-presenting cells (APCs), displaying pathogen antigens to T helper cells." },
+        { exam: "Practice Test (1)", qnum: 19, text: "What is the diameter (width) of each rung in the DNA molecule?", answer: "a) Two nucleotides", explanation: "Each rung of the DNA ladder consists of two nucleotides (one from each strand) connected by hydrogen bonds between complementary bases." },
+        { exam: "Practice Test (1)", qnum: 21, text: "Which of the following are regulatory proteins?", answer: "d) Histone proteins", explanation: "Histones are regulatory proteins that help package DNA into chromatin by regulating gene expression through structural organization." },
+        { exam: "Practice Test (1)", qnum: 22, text: "What is the triplet sequence of nucleotides that follows the promoter on the template DNA strand?", answer: "d) No specific sequence", explanation: "There is no universal specific triplet following the promoter. The promoter is a recognition site for RNA polymerase, and transcription begins at the initiation site." },
+        { exam: "Practice Test (1)", qnum: 23, text: "If a cell contains 4 homologous pairs of chromosomes. How many of the DNA molecules constituting these chromosomes will be replicated before cell division?", answer: "b) 8 DNA molecules", explanation: "4 homologous pairs = 8 chromosomes. Each chromosome contains one DNA molecule. Before cell division, all DNA molecules are replicated." },
+        { exam: "Practice Test (1)", qnum: 24, text: "What's the branch of geology which has NO role in the metro (subway) project?", answer: "d) Stratigraphy", explanation: "Stratigraphy studies rock layers and their sequence, which has little direct role in subway construction compared to Physical Geology, Engineering Geology, and Geophysics." },
+        { exam: "Practice Test (1)", qnum: 25, text: "What's the average thickness of the solid rocky part which is above the asthenosphere in the mantle zone?", answer: "c) 100 km", explanation: "The lithosphere extends to about 100 km depth, above the asthenosphere. The solid rocky part above the asthenosphere averages 100 km thick." },
+        { exam: "Practice Test (1)", qnum: 26, text: "Study the two previous figures carefully then choose the correct answer.", answer: "c) (1) is produced by the effect of internal factors, (2) is produced by the effect of external factors", explanation: "Figure (1) shows a fault (internal tectonic force). Figure (2) shows erosion/sedimentation (external factors like weathering)." },
+        { exam: "Practice Test (1)", qnum: 27, text: "The carbonate mineral which is not scratched by the human finger and it's the base of building and construction processes?", answer: "a) Calcite", explanation: "Calcite (CaCO₃) has hardness 3, cannot be scratched by a finger (hardness ~2.5), and is the primary mineral used in building and construction." },
+        { exam: "Practice Test (1)", qnum: 28, text: "Which of the following best describes the sugar crystals?", answer: "c) Are not considered as a mineral because they are manufactured", explanation: "Minerals must be naturally formed. Sugar crystals are manufactured and therefore do not qualify as minerals despite having crystal structure and chemical composition." },
+        { exam: "Practice Test (1)", qnum: 29, text: "(X), (Y) are two minerals of glassy luster, the first is scratched by the metal coin and the other scratches the streak plate .What are the two minerals respectively ?", answer: "c) (X) fluorite, (Y) quartz", explanation: "Fluorite (hardness 4) is scratched by a copper coin (hardness 3.5). Quartz (hardness 7) can scratch a streak plate (hardness 6-7)." },
+        { exam: "Practice Test (1)", qnum: 30, text: "(X) is a sulphides mineral of black streak, (Y) is a carbonate mineral, (Z) is an oxide of red - grey streak, their colours respectively are ....", answer: "a) golden - green - red", explanation: "Pyrite (sulfide) has black streak and golden color. Malachite (carbonate) is green. Hematite (oxide) has red-grey streak and red color." },
+        { exam: "Practice Test (1)", qnum: 31, text: "To get an igneous rock from a sedimentary rock ....... must take place.", answer: "c) melting then crystallization", explanation: "To transform sedimentary rock into igneous rock, it must first melt (magma) then crystallize (cool and solidify)." },
+        { exam: "Practice Test (1)", qnum: 32, text: "If you found a different group of the igneous rocks of the same color, which of the following is considered one of their similarities?", answer: "c) The mineral composition", explanation: "Igneous rocks of the same color share similar mineral composition. Texture, crystal size, and crystallization location can differ." },
+        { exam: "Practice Test (1)", qnum: 33, text: "Which of the following is needed for the transverse links of myosin to pull actin filaments towards each other during muscle contraction?", answer: "c) Calcium ions and ATP", explanation: "Muscle contraction requires calcium ions to expose binding sites on actin AND ATP for myosin heads to detach and re-cock." },
+        { exam: "Practice Test (1)", qnum: 34, text: "If the normal calcium level in the blood is somewhere between 8.6 to 10.3 mg/dL, what is the calcium level in the blood at which the parathormone hormone will be secreted?", answer: "a) 7.3 mg/dL", explanation: "Parathormone (PTH) is secreted when blood calcium is below normal range (8.6-10.3 mg/dL). 7.3 mg/dL is below normal, triggering PTH secretion." },
+        { exam: "Practice Test (1)", qnum: 35, text: "How many swellings (spore mother cells) will be connected to the ovary wall at the beginning of ovule formation?", answer: "d) One or many", explanation: "The number of ovule primordia (spore mother cells/swellings) varies among species - some have one, others have multiple." },
+        { exam: "Practice Test (1)", qnum: 36, text: "Which hormones are regulating the uterine cycle of the human menstrual cycle?", answer: "c) Ovary and pituitary hormones", explanation: "The uterine cycle is regulated by estrogen and progesterone (ovary hormones) which are controlled by FSH and LH (pituitary hormones)." },
+        { exam: "Practice Test (1)", qnum: 37, text: "What is the mechanism of action of surgical sterilization as a contraceptive method?", answer: "c) It prevents fertilization", explanation: "Surgical sterilization (tubal ligation/vasectomy) prevents sperm and egg from meeting, thus preventing fertilization." },
+        { exam: "Practice Test (1)", qnum: 38, text: "Which of the following has the same structure of the receptors found in the membrane of B cells/lymphocytes?", answer: "b) B cells Antibodies", explanation: "B cell receptors (BCRs) are membrane-bound antibodies with the same antigen-binding specificity as the antibodies they will produce." },
+        { exam: "Practice Test (1)", qnum: 39, text: "Which of the following is not a common feature between macrophages and B lymphocytes?", answer: "a) Both introduce the antigen to T_H cells", explanation: "Only macrophages (APCs) introduce antigens to TH cells. B cells present antigens via MHC II but macrophages are the primary APCs." },
+        { exam: "Practice Test (1)", qnum: 40, text: "Which of the following best describes the insulin gene?", answer: "c) A segment of a DNA molecule", explanation: "A gene (like the insulin gene) is a specific segment of a DNA molecule that codes for a protein." },
+        { exam: "Practice Test (1)", qnum: 41, text: "What is the type of mutation that produced a Penicillium fungus that produces larger amounts of penicillin?", answer: "c) Artificial gene mutation", explanation: "The mutation that increased penicillin production was induced artificially (using mutagens like X-rays), making it an artificial gene mutation." },
+        { exam: "Practice Test (1)", qnum: 42, text: "Which of the following nucleotide sequences is (are) NOT found at the 3' end of mRNA molecule?", answer: "a) About 200 adenosine.", explanation: "The poly-A tail (about 200 adenine nucleotides) IS found at the 3' end of mRNA. The question asks what is NOT found, so A is incorrect as it IS found." },
+        { exam: "Practice Test (1)", qnum: 43, text: "What is the role played by the cell ribosomes in the production of new ribosomes in the cell?", answer: "c) Assembling rRNAs and polypeptides into complete ribosomes", explanation: "Ribosomes in the nucleolus assemble rRNA transcribed in the nucleolus with ribosomal proteins to form complete ribosomal subunits." },
+        { exam: "Practice Test (1)", qnum: 45, text: "The T helper cells are more specific than B cells. How far this statement is correct? Explain.", answer: "This statement is incorrect. B cells are more specific than T helper cells.", explanation: "Each B cell has a unique antibody receptor that recognizes a specific antigen epitope. B cell receptors can recognize antigens directly in their native form. T helper cells recognize antigens only when presented by MHC molecules on APCs. T cells have broader specificity and can recognize multiple similar antigens. B cells are clonally selected based on their highly specific receptors." },
+        { exam: "Practice Test (1)", qnum: 46, text: "Study the provided geological sketch then answer: a – What is the type of the fault (A) and fault (F) ? b – Deduce the type of the surfaces of unconformity (C) and (E)", answer: "a) Fault (A): Reverse fault, Fault (F): Normal fault. b) Surface (C): Angular unconformity, Surface (E): Disconformity.", explanation: "Fault (A): hanging wall moves up relative to footwall due to compression → reverse fault. Fault (F): hanging wall moves down due to tension → normal fault. Surface (C): tilted older rocks overlain by horizontal younger rocks → angular unconformity. Surface (E): parallel layers with a time gap/erosion surface between them → disconformity." },
+
+        // ---------- PRACTICE TEST (2) ----------
+        { exam: "Practice Test (2)", qnum: 1, text: "What makes collenchyma a supporting tissue that makes the plant organs harder and stronger?", answer: "c) Being thickened by cellulose and its distribution.", explanation: "Collenchyma cells provide support through unevenly thickened primary cell walls rich in cellulose, allowing flexibility and strength." },
+        { exam: "Practice Test (2)", qnum: 2, text: "What is the region at which the upper limbs are attached to the vertebral column of the human skeleton?", answer: "b) Thoracic region", explanation: "The upper limbs (arms) attach to the vertebral column via the pectoral girdle at the thoracic vertebrae region (T1-T12)." },
+        { exam: "Practice Test (2)", qnum: 3, text: "Which of the following plant leaflets respond to touch?", answer: "c) Mimosa and some leguminous plants", explanation: "Mimosa pudica shows rapid leaf movement (thigmotropism). Some other leguminous plants also show similar touch responses." },
+        { exam: "Practice Test (2)", qnum: 5, text: "Which of the following is correct about the receptor and the region of curvature in plant phototropism?", answer: "a) They have opposite responses to stimuli.", explanation: "In plant phototropism, the receptor region perceives the stimulus, while the curvature region (zone of elongation) responds by growing differently. They show opposite responses." },
+        { exam: "Practice Test (2)", qnum: 6, text: "Which of the following parts the pituitary gland is connected physically to it?", answer: "c) Adeno-hypophysis", explanation: "The adenohypophysis (anterior pituitary) is physically connected to the neurohypophysis (posterior pituitary) via the pituitary stalk." },
+        { exam: "Practice Test (2)", qnum: 7, text: "If the normal calcium level in the blood is somewhere between 8.6 to 10.3 mg/dL, what is the calcium at which calcitonin will be secreted?", answer: "d) 11.2 mg/dL", explanation: "Calcitonin is secreted when blood calcium is high. 11.2 mg/dL is above normal (8.6-10.3 mg/dL), triggering calcitonin release to lower calcium levels." },
+        { exam: "Practice Test (2)", qnum: 9, text: "Which of the following organisms does NOT reproduce by conjugation?", answer: "d) Sponges.", explanation: "Sponges do NOT reproduce by conjugation. Conjugation occurs in Paramecium, bread mold, and Spirogyra. Sponges reproduce asexually by budding/fragmentation." },
+        { exam: "Practice Test (2)", qnum: 10, text: "If a sporangium of a fern contains 100 spore mother cells. How many spores will be produced by this sporangium?", answer: "c) 400", explanation: "Each spore mother cell in ferns undergoes meiosis to produce 4 haploid spores. 100 spore mother cells × 4 = 400 spores." },
+        { exam: "Practice Test (2)", qnum: 11, text: "Which floral whorl(s) of Tulip flower attracts insects to pollinate the flower?", answer: "b) Corolla only", explanation: "Tulips attract insects primarily through their colorful corolla (petals). The calyx is often reduced and not showy." },
+        { exam: "Practice Test (2)", qnum: 12, text: "What is (are) the purpose(s) of fertilization in flowering plants?", answer: "c) Producing zygote and its nutritive tissue", explanation: "Double fertilization produces the zygote (2n) and the endosperm (3n), which serves as nutritive tissue for the embryo." },
+        { exam: "Practice Test (2)", qnum: 13, text: "The human female is born with her ovary containing", answer: "c) Primary oocytes", explanation: "Human females are born with their ovaries containing primary oocytes arrested in prophase I of meiosis." },
+        { exam: "Practice Test (2)", qnum: 14, text: "Which of the following does NOT inhibit the penetration process of the pathogen through plant cell walls?", answer: "a) Swelling of these walls", explanation: "Swelling of cell walls does NOT inhibit pathogen penetration. Lignin deposition, tyloses, and cutin/suberin deposition all act as barriers." },
+        { exam: "Practice Test (2)", qnum: 15, text: "Why the T cells/ T lymphocytes were given this letter (T) to stand for them? because ....................", answer: "b) they mature and differentiate in thymus gland", explanation: "T cells are called 'T' because they mature and differentiate in the Thymus gland." },
+        { exam: "Practice Test (2)", qnum: 16, text: "What is the correct sequence of B- cells/lymphocytes when they act against a pathogen?", answer: "d) recognition- adhesion- antibody production", explanation: "B cells must first recognize the antigen via their receptor, then adhere to the pathogen, then produce antibodies against it." },
+        { exam: "Practice Test (2)", qnum: 17, text: "Which of the following attack the cells infected with viruses or carcinogenic cells?", answer: "c) NK cells and cytotoxic T cells", explanation: "Both Natural Killer cells (non-specific) and Cytotoxic T cells (specific) attack virus-infected cells and cancer cells." },
+        { exam: "Practice Test (2)", qnum: 18, text: "What is the possible result if the genetic material of a strain of bacteria that resists antibiotics is transferred to another strain that does not have the same resistance?", answer: "b) The non-resistant strain will transform into resistant one", explanation: "This is transformation - the transfer of genetic material (antibiotic resistance genes) from one bacterial strain to another." },
+        { exam: "Practice Test (2)", qnum: 19, text: "Which of the following subunits are covalently bonded to the pentose sugar in nucleotide structure?", answer: "c) A nitrogenous base and a phosphate group", explanation: "In a nucleotide, the pentose sugar is covalently bonded to both a phosphate group (at 5') and a nitrogenous base (at 1')." },
+        { exam: "Practice Test (2)", qnum: 21, text: "What are the three different of molecules shown in the opposite figure?", answer: "d) Alkyl groups", explanation: "The figure likely shows the three components of a nucleotide: phosphate group, pentose sugar, and nitrogenous base (alkyl group)." },
+        { exam: "Practice Test (2)", qnum: 22, text: "Human chromosome # 1 likely contains 2,000 genes that provide instructions for making proteins. How many promoters are there in this chromosome?", answer: "c) 2000", explanation: "Each gene requires its own promoter for transcription. With 2000 genes, there are 2000 promoters." },
+        { exam: "Practice Test (2)", qnum: 23, text: "Which of the following binds a large ribosomal subunit with a small ribosomal subunit to form a complete ribosome?", answer: "c) A mRNA molecule", explanation: "The binding of a large and small ribosomal subunit is triggered by the presence of mRNA, forming a complete ribosome ready for translation." },
+        { exam: "Practice Test (2)", qnum: 24, text: "Compared to oceanic crust rocks, continental crust rocks have .......", answer: "d) less density, more acidity", explanation: "Continental crust rocks are less dense and more acidic (higher silica content) than oceanic crust rocks." },
+        { exam: "Practice Test (2)", qnum: 25, text: "Most of the sediments that were compacted and later formed shale are a mixture of .......", answer: "b) Clay and silt", explanation: "Shale forms from the compaction of fine-grained sediments, primarily a mixture of clay and silt particles." },
+        { exam: "Practice Test (2)", qnum: 26, text: "Which of the two regions of the Earth's components has silica as the most abundant component in terms of its percentage?", answer: "a) The Earth's crust and lithosphere", explanation: "Silica (SiO₂) is most abundant in the Earth's crust and lithosphere, particularly in rocks like granite and basalt." },
+        { exam: "Practice Test (2)", qnum: 27, text: "What are the two most important properties that distinguish between calcite and quartz?", answer: "b) Cleavage and hardness", explanation: "Calcite has perfect cleavage in 3 directions and hardness 3. Quartz has no cleavage (conchoidal fracture) and hardness 7." },
+        { exam: "Practice Test (2)", qnum: 28, text: "What are the rocks formed in the zone of metamorphism which is adjacent to the intruded dyke of dolerite?", answer: "b) Quartzite", explanation: "Adjacent to the dolerite dyke, the sandstone undergoes contact metamorphism to form quartzite." },
+        { exam: "Practice Test (2)", qnum: 29, text: "What's the crystal system formed as a result of changing the length of the axis (c) to be equal to (A2)?", answer: "d) Tetragonal", explanation: "When axis (c) length becomes equal to axis (a₂) while a ≠ b ≠ c, the system changes from orthorhombic to tetragonal." },
+        { exam: "Practice Test (2)", qnum: 30, text: "The two sections (A) and (B) represent sedimentary successions in distant areas. If each of (XY), (LM) represent different geological structures. Which of the followings represents both of them?", answer: "c) XY disconformity, LM normal fault", explanation: "XY shows parallel layers with erosion gap (disconformity). LM shows vertical displacement where hanging wall moved down (normal fault)." },
+        { exam: "Practice Test (2)", qnum: 31, text: "Which of the following structures accompany the normal domes?", answer: "c) Faults which its rocks of hanging wall move down", explanation: "Normal domes are accompanied by normal faults where the hanging wall moves down relative to the footwall." },
+        { exam: "Practice Test (2)", qnum: 32, text: "What branch of geology specializes in making numbered maps of mineral ores?", answer: "c) geochemistry", explanation: "Geochemistry specializes in mapping mineral deposits through chemical analysis and survey techniques." },
+        { exam: "Practice Test (2)", qnum: 34, text: "Which of the following pairs of hormones are more similar in their effects on carbohydrate metabolism?", answer: "b) Glucagon and adrenaline", explanation: "Both glucagon and adrenaline increase blood glucose levels by stimulating glycogen breakdown (glycogenolysis)." },
+        { exam: "Practice Test (2)", qnum: 35, text: "In tissue culture, which plant tissues can grow in coconut milk as a proper nutrient medium?", answer: "b) Carrot and tobacco plants", explanation: "Carrot and tobacco were the first plants successfully grown in tissue culture using coconut milk as a nutrient medium." },
+        { exam: "Practice Test (2)", qnum: 36, text: "What is the maximum number of individuals that could be produced by a spirogyra filament that is built from 50 cells when it reproduces asexually by mitosis?", answer: "d) 50", explanation: "Each cell in the filament reproduces by mitosis to form a new filament. 50 cells × 1 = 50 new filaments (assuming each cell reproduces)." },
+        { exam: "Practice Test (2)", qnum: 37, text: "What is the structure of the ovum coat in human female?", answer: "a) Hyaluronic acid", explanation: "The ovum is surrounded by a coat of hyaluronic acid (cumulus oophorus), which is digested by hyaluronidase enzyme." },
+        { exam: "Practice Test (2)", qnum: 38, text: "What do Interferons bind to?", answer: "d) Cells neighboring to the cells infected by viruses", explanation: "Interferons bind to healthy neighboring cells to make them resistant to viral infection, not to infected cells directly." },
+        { exam: "Practice Test (2)", qnum: 39, text: "Which of the following does not express the immunoglobulin structure?", answer: "c) Two constant regions and two variable regions of polypeptides", explanation: "Immunoglobulins consist of two heavy (long) and two light (short) chains. Each has variable and constant regions, not 'two constant and two variable regions.'" },
+        { exam: "Practice Test (2)", qnum: 41, text: "Which of the following statements best describes the genome?", answer: "a) All the genes in each somatic cell", explanation: "The genome is defined as all the genes present in each somatic cell of an organism." },
+        { exam: "Practice Test (2)", qnum: 42, text: "If the codon (UGG) stands for the amino acid tryptophan in the genetic code. Which of the following living organisms is an exception for this rule?", answer: "d) There is no exception", explanation: "The genetic code is nearly universal. No exception exists for UGG coding tryptophan." },
+        { exam: "Practice Test (2)", qnum: 43, text: "The figure provided illustrates a geological section. Determine the geological events that this area was exposed to in order:", answer: "c) It was exposed to compressive forces and then erosion", explanation: "Compressive forces form folds, followed by erosion of the upper layers." },
+        { exam: "Practice Test (2)", qnum: 44, text: "The following blocks represent different igneous rocks of the same size, thrown at the same moment into a swimming pool filled with water. What is the correct order for rock blocks to settle at the bottom of a swimming pool?", answer: "c) Komatiite, then basalt, then andesite, then rhyolite", explanation: "Density order (highest to lowest): Komatiite > Basalt > Andesite > Rhyolite. Denser rocks sink faster." },
+        { exam: "Practice Test (2)", qnum: 45, text: "What are the immune cells that are activated by interleukins?", answer: "Interleukins (IL) activate: T helper cells (IL-2), B cells (IL-4, IL-5, IL-6), Cytotoxic T cells (IL-2), Macrophages (IL-1, IL-12), Natural Killer cells (IL-2, IL-15).", explanation: "Interleukins are cytokines that mediate communication between immune cells. Different interleukins activate different cell types to mount an effective immune response." },
+        { exam: "Practice Test (2)", qnum: 46, text: "Which organism or organisms can reproduce by binary fission without the nucleus dividing by mitosis? Explain your answer.", answer: "Bacteria (prokaryotes) reproduce by binary fission without mitosis.", explanation: "Bacteria lack a true nucleus with nuclear membrane. Their DNA is a single circular chromosome not complexed with histones. Binary fission in bacteria is a simpler process involving DNA replication and cytoplasmic division. Mitosis is a eukaryotic cell division mechanism with chromosomes and spindle fibers. Prokaryotic fission does not involve mitotic apparatus (spindle, centrioles, etc.)." },
+
+        // ---------- PRACTICE TEST (3) ----------
+        { exam: "Practice Test (3)", qnum: 1, text: "Which of the following is NOT a method of support in plants?", answer: "d) Leaf wilting", explanation: "Leaf wilting is a result of water loss, not a support method. Support methods include cell wall deposition, turgor pressure, and cork formation." },
+        { exam: "Practice Test (3)", qnum: 2, text: "What is the main role of collenchyma cells in plant?", answer: "c) Flexible support", explanation: "Collenchyma provides flexible support to growing plant organs with its living cells and unevenly thickened cell walls." },
+        { exam: "Practice Test (3)", qnum: 3, text: "What type of movement involves the continuous internal activity within cells?", answer: "c) Cytoplasmic streaming", explanation: "Cytoplasmic streaming (cyclosis) is the continuous internal movement of cytoplasm within cells, essential for nutrient distribution." },
+        { exam: "Practice Test (3)", qnum: 4, text: "In which of the following group of animals would you find an external skeleton?", answer: "b) Arthropods", explanation: "Arthropods (insects, crustaceans, arachnids) have an exoskeleton (external skeleton) made of chitin." },
+        { exam: "Practice Test (3)", qnum: 5, text: "The gland which stimulates the mammary gland to secret milk after delivery is:", answer: "d) Pituitary", explanation: "Prolactin from the anterior pituitary stimulates milk secretion (lactation) after delivery." },
+        { exam: "Practice Test (3)", qnum: 6, text: "Which of the following is NOT a function of insulin?", answer: "b) Transporting fructose across cell membranes", explanation: "Insulin transports glucose, not fructose. Fructose transport is independent of insulin. Insulin stimulates glucose oxidation, glycogen formation, and lowers blood glucose." },
+        { exam: "Practice Test (3)", qnum: 7, text: "Which hormone is secreted by the Graafian follicle of the ovary and helps in the development of female secondary sexual characteristics?", answer: "b) Estrogen", explanation: "Estrogen is secreted by Graafian follicles and is responsible for female secondary sexual characteristics development." },
+        { exam: "Practice Test (3)", qnum: 8, text: "What is the importance of budding to yeast fungus?", answer: "c) Producing large numbers of individuals of the same species", explanation: "Budding in yeast allows rapid production of many identical individuals, ensuring species survival." },
+        { exam: "Practice Test (3)", qnum: 12, text: "What is the reason for the difference in the number of offspring of Fascial worms that infect the human liver and the number of offspring of Earthworm found in agricultural soil tunnels?", answer: "a) Life nature", explanation: "Difference in offspring number is due to life nature - Fasciola parasites produce many eggs to increase survival chances, while earthworms have parental care." },
+        { exam: "Practice Test (3)", qnum: 14, text: "DiGeorge syndrome is a congenital disease(present from birth) that results in a poorly developed, non- functioning thymus gland. Which of the following would be a likely problem experienced by a baby with DiGeorge syndrome?", answer: "c) lack of T cells", explanation: "DiGeorge syndrome affects thymus development, leading to T cell deficiency as T cells mature in the thymus." },
+        { exam: "Practice Test (3)", qnum: 15, text: "Suppose that a new disease is discovered that suppresses the immune system. Which of the following would indicate that the disease specifically affects the B cells rather than the helper or cytotoxic T cells?", answer: "c) A decrease in the number of plasma cells", explanation: "Plasma cells are differentiated B cells that produce antibodies. A decrease indicates B-cell specific suppression." },
+        { exam: "Practice Test (3)", qnum: 16, text: "In which of the following choices is the cell correctly matched with its function?", answer: "c) basophil: secretes histamine", explanation: "Basophils (and mast cells) secrete histamine during inflammatory responses. B cells produce antibodies, T cells don't phagocytize." },
+        { exam: "Practice Test (3)", qnum: 17, text: "A person exposed to a new cold virus would not feel better for one to two weeks because:", answer: "c) no memory cells can be called upon, so adequate response is slow", explanation: "First exposure to a new pathogen requires selection of specific B and T cells, causing a slow primary immune response." },
+        { exam: "Practice Test (3)", qnum: 18, text: "The alteration of a cell's genome by the incorporation of foreign DNA is called:", answer: "c) transformation", explanation: "Transformation is the uptake and incorporation of foreign DNA into a cell's genome." },
+        { exam: "Practice Test (3)", qnum: 19, text: "Viruses consist of a core of surrounded by a protein coat.", answer: "d) nucleic acid", explanation: "Viruses consist of a core of nucleic acid (DNA or RNA) surrounded by a protein coat (capsid)." },
+        { exam: "Practice Test (3)", qnum: 20, text: "A short length of DNA molecule has 80 thymine and 80 guanine bases. The total number of nucleotide in the DNA fragment is:", answer: "c) 320", explanation: "Thymine pairs with Adenine (80 T = 80 A). Guanine pairs with Cytosine (80 G = 80 C). Total = 80+80+80+80 = 320 nucleotides." },
+        { exam: "Practice Test (3)", qnum: 21, text: "Which of the following best describes the bacteriophage genome?", answer: "a) Its DNA molecule and the head of its protein coat", explanation: "The bacteriophage genome consists of the DNA molecule contained within the protein head (capsid)." },
+        { exam: "Practice Test (3)", qnum: 24, text: "Which of the following compound mineral reflect light at high degree?", answer: "a) pyrite", explanation: "Pyrite (fool's gold) has high metallic luster and reflects light at a high degree." },
+        { exam: "Practice Test (3)", qnum: 25, text: "There is a hand specimen for cemented grains in front of you: It is expected that the dominant size of these grains is.", answer: "a) 500 microns", explanation: "Cemented grains in hand specimens typically have dominant grain sizes around 500 microns (sand size)." },
+        { exam: "Practice Test (3)", qnum: 26, text: "Which of the following shapes can obsidian rock exists?", answer: "a) Pillows", explanation: "Obsidian can form pillow structures when lava flows into water." },
+        { exam: "Practice Test (3)", qnum: 27, text: "Which of the following is a native mineral with weak chemical bonds and cleavage in one direction?", answer: "c) Muscovite", explanation: "Muscovite is a native mineral with weak chemical bonds and perfect cleavage in one direction (basal cleavage)." },
+        { exam: "Practice Test (3)", qnum: 28, text: "What is the correct ascending order of subsurface igneous rocks in term of the percentage of silica?", answer: "a) dolerite - diorite - microgranite", explanation: "Subsurface igneous rocks arranged by increasing silica percentage: dolerite (lowest) → diorite → microgranite (highest)." },
+        { exam: "Practice Test (3)", qnum: 29, text: "During a geological trip, one of the students found large quantities of salt-tasting cubic crystals near a lake in a hot, dry area. Deduced the type of this rock?", answer: "c) Chemical Sedimentary", explanation: "Salt-tasting cubic crystals near lakes in hot, dry areas indicate evaporite deposits (chemical sedimentary rocks)." },
+        { exam: "Practice Test (3)", qnum: 30, text: "Deduce the types of the geological structures in the following figure?", answer: "c) A reverse fault and three normal faults", explanation: "The figure shows one reverse fault and three normal faults based on hanging wall/footwall movement." },
+        { exam: "Practice Test (3)", qnum: 31, text: "A depositional succession consists of three layers. This succession was intruded by high viscous magma. What are the characters of the tectonic structure produced?", answer: "a) The limbs approach upward", explanation: "High viscosity magma intrusion forms anticlines where limbs approach upward." },
+        { exam: "Practice Test (3)", qnum: 32, text: "If you know that the length of the axis (c) is twice the length of the axis (b) and the axis (a) is twice the length of the axis (b), and all axes are perpendicular. What is the crystal system does this crystal belong?", answer: "a) Orthorhombic", explanation: "a = 2b, c = 2b, with all axes perpendicular - this describes the orthorhombic system." },
+        { exam: "Practice Test (3)", qnum: 34, text: "What is the role that is played by insulin hormone in oxidation of glucose inside the body cells?", answer: "c) Passes glucose through the membranes of body cells", explanation: "Insulin facilitates glucose uptake by promoting the translocation of GLUT4 transporters to cell membranes." },
+        { exam: "Practice Test (3)", qnum: 36, text: "What is the source of the food substances required for nutrition of the ovule in flowering plants?", answer: "d) The ovary wall and nucleus", explanation: "The ovule receives nutrition through the funicle from the ovary wall and the nucellus (nucleus) tissue." },
+        { exam: "Practice Test (3)", qnum: 39, text: "What is the substance whose effect is similar to the effect of enzymes secreted by the natural killer cells?", answer: "a) Perforin", explanation: "Natural killer cells secrete perforin (similar to complement enzymes) to create pores in target cell membranes." },
+        { exam: "Practice Test (3)", qnum: 40, text: "If the percentage of adenine in a rRNA molecule is 15%. What is the percentage of pyrimidines in this molecule?", answer: "c) 50%", explanation: "In any nucleic acid molecule, the percentage of pyrimidines equals the percentage of purines. rRNA is single-stranded but still follows base pairing rules for structural regions." },
+        { exam: "Practice Test (3)", qnum: 41, text: "What is the ratio between the number of turns in DNA molecule and the number of nitrogenous base - pairs respectively?", answer: "c) 10:1", explanation: "One complete turn of DNA contains 10 base pairs. Ratio = 10:1." },
+        { exam: "Practice Test (3)", qnum: 42, text: "What is the consequence of the presence of more than one codon for most of amino acids in the genetic code?", answer: "a) Decreasing the negative effects of gene mutations", explanation: "Redundancy (degeneracy) of the genetic code means some mutations don't change the amino acid (silent mutations), reducing negative effects." },
+        { exam: "Practice Test (3)", qnum: 43, text: "What is the reason for non-repairing of the damage of genetic material of poliomyelitis virus inside the host cell?", answer: "b) Because the genetic material of the virus is single-stranded", explanation: "Poliovirus has single-stranded RNA genome. Host cell repair enzymes (ligases) cannot repair single-stranded RNA damage." },
+        { exam: "Practice Test (3)", qnum: 44, text: "Study the following table then: Determine the types of minerals (1), (2), (3) respectively?", answer: "d) (1) sulphides, (2) native mineral, (3) silicates", explanation: "(1) Golden color + malleable/ductile → native mineral (gold). (2) Purple color → sulfides (fluorite). (3) White streak + metallic luster → silicates." },
+
+        // ---------- PRACTICE TEST (4) ----------
+        { exam: "Practice Test (4)", qnum: 1, text: "Which of the following is true about the deposition of hard substances in plant cell walls?", answer: "b) It affects permeability", explanation: "Deposition of hard substances like lignin and suberin affects permeability by making cell walls waterproof and impermeable." },
+        { exam: "Practice Test (4)", qnum: 2, text: "What substance helps to prevent water loss from plant cells?", answer: "c) cell wall", explanation: "The cell wall (with cuticle and suberin layers) helps prevent water loss from plant cells." },
+        { exam: "Practice Test (4)", qnum: 3, text: "What is the primary function of a skeleton in animals?", answer: "c) To provide support for muscle attachment and facilitate movement", explanation: "The primary function of a skeleton is support, protection, and providing attachment points for muscles to enable movement." },
+        { exam: "Practice Test (4)", qnum: 4, text: "Which type of movement is the response of plant parts to light, humidity, and gravity?", answer: "b) Tropism", explanation: "Tropism is the directional growth response of plant parts to external stimuli like light (phototropism), humidity (hydrotropism), and gravity (gravitropism)." },
+        { exam: "Practice Test (4)", qnum: 5, text: "The adrenaline:", answer: "a) Stimulates the body to perform activities needed during emergency", explanation: "Adrenaline (epinephrine) prepares the body for 'fight-or-flight' response during emergencies." },
+        { exam: "Practice Test (4)", qnum: 6, text: "How does glucagon affect liver glycogen?", answer: "b) It stimulates the conversion of glycogen to glucose", explanation: "Glucagon promotes glycogenolysis - breaking down glycogen to glucose in the liver." },
+        { exam: "Practice Test (4)", qnum: 7, text: "Which hormone is primarily responsible for the relaxation of pelvic muscles at the end of pregnancy?", answer: "c) Relaxin", explanation: "Relaxin is primarily responsible for relaxing the pelvic ligaments and muscles at the end of pregnancy for childbirth." },
+        { exam: "Practice Test (4)", qnum: 8, text: "Which of the following distinguishes the reproduction of Bolt fish from rabbit reproduction?", answer: "a) Site of embryo development", explanation: "Bolt fish (bony fish) have external fertilization and development, while rabbits have internal development." },
+        { exam: "Practice Test (4)", qnum: 10, text: "If the menstruation occurs to a woman in the first day of the month and she wanted to use contraceptive pills. Which day of this month this woman could begin taking the pills?", answer: "b) 5th", explanation: "Birth control pills are typically started on day 5 of the menstrual cycle (after menstruation ends)." },
+        { exam: "Practice Test (4)", qnum: 11, text: "What is difference between the two flowers (A) and (B)?", answer: "a) Type of pollination", explanation: "Flowers A and B likely differ in their pollination mechanisms (e.g., wind vs insect pollination)." },
+        { exam: "Practice Test (4)", qnum: 12, text: "Which of the following best describes Fallopian tube in a normal woman?", answer: "d) Cilia of the tube move towards the uterus", explanation: "The cilia in the Fallopian tubes beat toward the uterus, moving the ovum toward the uterine cavity." },
+        { exam: "Practice Test (4)", qnum: 14, text: "Which of the following immune methods precedes the other one in its occurrence?", answer: "c) Thickening the cell wall by lignin - Producing antimicrobial proteins", explanation: "Antimicrobial proteins are produced after infection (induced), while lignin thickening is a pre-existing structural defense." },
+        { exam: "Practice Test (4)", qnum: 16, text: "What is the result of removing the spleen?", answer: "a) Decreasing the number of memory cells in blood", explanation: "Spleen removal reduces the number of memory B cells in circulation, affecting secondary immune responses." },
+        { exam: "Practice Test (4)", qnum: 17, text: "When doing a blood analysis for a person, a species of bacteria was found in the blood sample. Which immune cells are responsible for protecting this person?", answer: "b) Plasma B cells", explanation: "When bacteria are in blood, plasma B cells (antibody-producing cells) are activated for humoral immunity." },
+        { exam: "Practice Test (4)", qnum: 18, text: "Hemoglobin protein is produced by immature red blood cells, but liver cells from the same species do not produce hemoglobin protein. Why?", answer: "b) The gene for hemoglobin is turned off in liver cells", explanation: "Gene expression is tissue-specific. Hemoglobin gene is not expressed in liver cells (gene silencing/differentiation)." },
+        { exam: "Practice Test (4)", qnum: 19, text: "A DNA molecule in which both strands have radioactive thymine is permitted to replicate in an environment that contains non- radioactive thymine. What is the right number of DNA molecules which possess some radioactive thymine post three duplications?", answer: "b) two such molecules", explanation: "After three replications in non-radioactive medium, only 2 DNA molecules retain some radioactive thymine (semi-conservative replication)." },
+        { exam: "Practice Test (4)", qnum: 20, text: "Each amino acid in a protein is specified by:", answer: "d) a codon", explanation: "Each amino acid is specified by a codon (triplet of nucleotides) on mRNA." },
+        { exam: "Practice Test (4)", qnum: 21, text: "Which of the following best describes the function of RNA polymerase?", answer: "e) It reads a template DNA strand 3' to 5' and synthesizes an RNA strand 5' to 3'", explanation: "RNA polymerase reads the template strand in the 3'→5' direction and synthesizes RNA in the 5'→3' direction." },
+        { exam: "Practice Test (4)", qnum: 22, text: "Ribosomes exist as separate subunits that are bound together during protein synthesis. What do these subunits consist of?", answer: "c) rRNA and protein", explanation: "Ribosomal subunits consist of ribosomal RNA (rRNA) and ribosomal proteins." },
+        { exam: "Practice Test (4)", qnum: 23, text: "Rifampicin is an antibiotic used to treat tuberculosis (TB). It works by inhibiting RNA polymerase in bacteria. Which processes are directly inhibited by this antibiotic? 1 DNA replication 2 transcription 3 ATP synthesis", answer: "d) 2 only", explanation: "Rifampicin inhibits RNA polymerase, which directly inhibits transcription (process 2). DNA replication and ATP synthesis are unaffected." },
+        { exam: "Practice Test (4)", qnum: 24, text: "Each of the following change the shape of earth surface except:", answer: "a) rotation of the outer core around the inner core", explanation: "The rotation of the outer core around the inner core generates Earth's magnetic field but does NOT change the Earth's surface shape." },
+        { exam: "Practice Test (4)", qnum: 25, text: "An inorganic solid material formed during preparing in laboratory, this material is not mineral because it is:", answer: "d) not formed in nature", explanation: "Minerals must be naturally formed. Lab-synthesized materials are not minerals." },
+        { exam: "Practice Test (4)", qnum: 26, text: "When the angles of orthorhombic crystal become different, the crystal system becomes:", answer: "a) Triclinic", explanation: "When angles of orthorhombic (α=β=γ=90°) change to different values (α≠β≠γ≠90°), the system becomes triclinic." },
+        { exam: "Practice Test (4)", qnum: 27, text: "What is the origin of sharp edges clastics which form breccias rocks?", answer: "b) Gravels", explanation: "Breccia rocks are formed from sharp-edged clasts, derived from gravel-sized fragments." },
+        { exam: "Practice Test (4)", qnum: 28, text: "From the minerals which are used in building materials industries is:", answer: "a) calcite", explanation: "Calcite is widely used in building materials (cement, limestone, marble)." },
+        { exam: "Practice Test (4)", qnum: 29, text: "What is the type of fault in which the hanging wall moves in the direction of the gravity?", answer: "c) graben", explanation: "In a graben, the hanging wall moves down in the direction of gravity (normal fault with two parallel faults)." },
+        { exam: "Practice Test (4)", qnum: 30, text: "The time relationship of rocks can be determined by:", answer: "d) primary structures", explanation: "Primary structures (original features like bedding) determine the time relationship of rocks." },
+        { exam: "Practice Test (4)", qnum: 31, text: "What is the geological structure in which younger layer is surrounded by older layers?", answer: "b) anticline fold", explanation: "An anticline fold has older layers surrounded by younger layers in the center." },
+        { exam: "Practice Test (4)", qnum: 32, text: "Some mineral deposits of one of the calcium salts were found on a polished rock and has lines parallel to the rocks movement, it is expected that the structure and the deposits respectively are .........", answer: "a) fault - calcite", explanation: "Lines parallel to rock movement indicate fault motion. Calcium salt deposits on polished surfaces is calcite." },
+        { exam: "Practice Test (4)", qnum: 34, text: "What is the similarity between vasopressin and aldosterone hormones?", answer: "b) The type of their secretory cells", explanation: "Both vasopressin (ADH) and aldosterone are secreted by neurosecretory cells (vasopressin from hypothalamus, aldosterone from adrenal cortex)." },
+        { exam: "Practice Test (4)", qnum: 35, text: "Which of the following distinguishes the sexual reproduction in aphid insect from sexual reproduction in honey bee?", answer: "d) Possibility of producing males", explanation: "In honey bees, males (drones) are haploid. In aphids, males can be produced without fertilization (parthenogenesis) but are diploid." },
+        { exam: "Practice Test (4)", qnum: 36, text: "Why does the embryo of some seeds keep the endosperm?", answer: "c) When it does not consume all of the endosperm during its development", explanation: "Some seeds retain endosperm when the embryo doesn't consume it during development (endospermic seeds)." },
+        { exam: "Practice Test (4)", qnum: 39, text: "What is the correct order for the action of both humoral and cellular immunity?", answer: "a) Coincident", explanation: "Humoral and cellular immunity act simultaneously (coincident) against pathogens." },
+        { exam: "Practice Test (4)", qnum: 40, text: "What are the cells from which interferon genes could be isolated to be cloned?", answer: "a) The cells infected by viruses", explanation: "Interferon genes are isolated from virus-infected cells as these cells produce interferons." },
+        { exam: "Practice Test (4)", qnum: 41, text: "What is the importance of identifying the defected genes in the embryo before birth?", answer: "c) Improve the human offspring", explanation: "Identifying defective genes before birth allows for genetic counseling and potential interventions to improve health." },
+        { exam: "Practice Test (4)", qnum: 43, text: "What distinguishes the living organisms that provide their young with parental care?", answer: "d) Developed", explanation: "Developed/advanced organisms provide more parental care to their offspring." },
+        { exam: "Practice Test (4)", qnum: 44, text: "What is the geology branch has great effect in industry by analysis the raw materials for some industries?", answer: "c) Geochemistry", explanation: "Geochemistry analyzes raw materials for industrial purposes through chemical analysis." },
+        { exam: "Practice Test (4)", qnum: 46, text: "A fold has 4 layers mention the following: A- how many wing(s) B- How many axis.", answer: "A) 4 wings (each layer has two limbs). B) 1 axial plane (the imaginary plane dividing the fold symmetrically).", explanation: "In a fold with 4 layers, each layer contributes two limbs, so there are 4 wings total. The axial plane is a single plane that divides the fold into two symmetrical halves." },
+
+        // ---------- PRACTICE TEST (5) ----------
+        { exam: "Practice Test (5)", qnum: 1, text: "What causes the tendril to twine around a solid object?", answer: "A- Increased growth of the tendril part in contact with the solid object", explanation: "The part of the tendril in contact with the solid object grows slower, causing the tendril to curve and twine around the support." },
+        { exam: "Practice Test (5)", qnum: 2, text: "Which of the following does not express the result of tendonitis (inflammation of tendons) in the shoulder joint?", answer: "C- Changing the direction of movement of the joint", explanation: "Tendonitis does NOT change joint movement direction. It causes pain, muscle inability to move, and heaviness in movement." },
+        { exam: "Practice Test (5)", qnum: 3, text: "All of the following are correct about lumbar vertebrae except ....", answer: "D- They are connected to the last two pairs of ribs", explanation: "Lumbar vertebrae (5) are NOT connected to ribs. Only thoracic vertebrae are connected to ribs." },
+        { exam: "Practice Test (5)", qnum: 4, text: "What is the result of calcium ions deficiency in the muscle fiber?", answer: "A- The muscle remains in a state of relaxation", explanation: "Calcium ions are essential for muscle contraction. Without calcium, myosin cannot bind to actin, so the muscle remains relaxed." },
+        { exam: "Practice Test (5)", qnum: 5, text: "What is the mechanism of plant response to different stimuli?", answer: "A- The reception area works first, then the response area", explanation: "In plant responses, the stimulus is first perceived by the receptor area, which then triggers a response in the responding region." },
+        { exam: "Practice Test (5)", qnum: 6, text: "A diabetic patient loses a lot of weight before his disease is diagnosed due to:", answer: "A- The cell resorts to stored fats as another energy source", explanation: "Without insulin, glucose cannot enter cells, so the body breaks down fats and proteins for energy, leading to weight loss." },
+        { exam: "Practice Test (5)", qnum: 7, text: "Vasopressin hormone {ADH} is produced and stored respectively in the:", answer: "B - The nerve cells in the hypothalamus - the nerve endings of the cells which produced the hormone", explanation: "ADH is synthesized in hypothalamic neurons and transported to the posterior pituitary for storage and release." },
+        { exam: "Practice Test (5)", qnum: 8, text: "Gametophytes are formed during the life cycle of malaria parasite .........", answer: "D - Outside the red blood cells of humans", explanation: "Gametocytes (gametophytes) form in human blood, outside RBCs, then are taken up by mosquitoes during a blood meal." },
+        { exam: "Practice Test (5)", qnum: 9, text: "How many whorls are there in a male flower whose corolla consists of 4 rows of petals?", answer: "C- 4 whorls", explanation: "A male flower typically has 4 whorls: calyx, corolla, androecium (stamens). The corolla has 4 rows of petals but is still one whorl." },
+        { exam: "Practice Test (5)", qnum: 10, text: "The maximum growth of the corpus luteum in case of pregnancy and in case of non- pregnancy, respectively.", answer: "A- End of the third month \\ Day 22 from the start of menstruation", explanation: "During pregnancy, corpus luteum grows until 3rd month then degenerates. In non-pregnancy, it peaks around day 22 of the menstrual cycle." },
+        { exam: "Practice Test (5)", qnum: 11, text: "What is the similarity between Sertoli cells and interstitial cells in the human testis?", answer: "D- Both are secretory cells", explanation: "Sertoli cells secrete inhibin and other factors. Interstitial (Leydig) cells secrete testosterone. Both are secretory in function." },
+        { exam: "Practice Test (5)", qnum: 12, text: "Which of the following distinguishes sexual reproduction in ferns from sexual reproduction in flowering plants?", answer: "D- Gametes are formed by mitotic division", explanation: "In ferns, gametes are produced by mitosis from haploid gametophytes. In flowering plants, gametes form by meiosis from diploid sporophytes." },
+        { exam: "Practice Test (5)", qnum: 16, text: "Which lymphocytes have similar mechanisms of action to eliminate pathogens?", answer: "A - Natural killer and cytotoxic T cells", explanation: "Both NK cells and cytotoxic T cells kill target cells by releasing perforin and granzymes, inducing apoptosis." },
+        { exam: "Practice Test (5)", qnum: 17, text: "The following table shows three immune mechanisms. Which letter indicates the mechanism that is not accompanied by the appearance of symptoms of the disease?", answer: "D - C only", explanation: "Mechanism C (Memory cells) represents secondary immune response, which is faster and often without symptoms." },
+        { exam: "Practice Test (5)", qnum: 20, text: "Which part of the sperm contains DNA similar to that in prokaryotes?", answer: "A- Head", explanation: "The sperm head contains the haploid nucleus with DNA. Prokaryotes have circular DNA, similar to mitochondrial DNA in the sperm's midpiece." },
+        { exam: "Practice Test (5)", qnum: 22, text: "Which technique can be used by scientists to confirm the presence of the ruby red eye color gene in the fruit fly genome?", answer: "B- DNA hybridization", explanation: "DNA hybridization uses a labeled probe to detect specific gene sequences in genomic DNA." },
+        { exam: "Practice Test (5)", qnum: 23, text: "what is the effect of the absence of the anticodon UAC during the translation process?", answer: "C- Methionine will not be formed", explanation: "UAC is the anticodon for AUG (start codon) which codes for methionine. Without it, translation cannot start." },
+        { exam: "Practice Test (5)", qnum: 24, text: "The branch of geology that specializes in studying the climate of the Sinai at the time of the formation of coal deposits is:", answer: "b- Paleontology", explanation: "Paleontology studies ancient life and environments through fossils, which can indicate past climate conditions." },
+        { exam: "Practice Test (5)", qnum: 25, text: "If the mass of the Earth's core is (X), then the mass of the Earth's crust and mantle together is approximately...", answer: "a- 2X", explanation: "The core makes up about 1/3 of Earth's mass, while the mantle and crust make up about 2/3, so together they are approximately 2X." },
+        { exam: "Practice Test (5)", qnum: 26, text: "At the intersection of the axial plane with the surfaces of the layers forming the fold, 4 imaginary lines result. This indicates that the ratio between (axes and wings) is:", answer: "a- 2:1", explanation: "4 lines indicate 2 axes and 4 wings, so ratio of axes to wings is 2:1." },
+        { exam: "Practice Test (5)", qnum: 27, text: "Which of the following is true about the structures: XX and YY respectively?", answer: "b - Disconformity and - Angular unconformity", explanation: "XX shows parallel layers (disconformity). YY shows tilted layers overlain by horizontal layers (angular unconformity)." },
+        { exam: "Practice Test (5)", qnum: 28, text: "The minerals that ancient used to engrave on caves walls belong to the group of ......", answer: "c - Oxides", explanation: "Ancient cave paintings used pigments like ochre (iron oxides) for engraving and painting." },
+        { exam: "Practice Test (5)", qnum: 29, text: "The mineral of non- metallic luster that does not belong to the Silicates is:", answer: "b - calcite", explanation: "Calcite is a carbonate mineral, not a silicate. Quartz and feldspar are silicates. Galena has metallic luster." },
+        { exam: "Practice Test (5)", qnum: 31, text: "Which of the following does not apply to the geological structure (X)?", answer: "c- It is rich in fossils", explanation: "Igneous rocks (like structure X) are formed from magma and do not contain fossils. Fossils are found in sedimentary rocks." },
+        { exam: "Practice Test (5)", qnum: 32, text: "What is the rock that is formed from several minerals?", answer: "c - Peridotite", explanation: "Peridotite is an igneous rock composed of several minerals (olivine, pyroxene). Flint, gypsum, and limestone are typically monomineralic." },
+        { exam: "Practice Test (5)", qnum: 33, text: "What causes the construction worker to feel pain in the arm muscles?", answer: "D- The lack of ATP molecules resulting from aerobic respiration", explanation: "Muscle fatigue and pain occur when ATP production is insufficient, leading to lactic acid accumulation from anaerobic respiration." },
+        { exam: "Practice Test (5)", qnum: 34, text: "One of the symptoms of diabetes is feeling thirsty due to....", answer: "B - Excreting glucose in urine at close intervals", explanation: "High blood glucose leads to glucose in urine (glycosuria), causing osmotic diuresis and water loss, resulting in thirst." },
+        { exam: "Practice Test (5)", qnum: 35, text: "The aquatic turtle produces large numbers of individuals despite being long aged because it is......", answer: "A- more vulnerable to dangers", explanation: "Aquatic turtles produce many offspring because many eggs/hatchlings are lost to predation, compensating for low survival rates." },
+        { exam: "Practice Test (5)", qnum: 36, text: "What is the contraceptive method that affects the activity of the anterior lobe of the pituitary gland?", answer: "C- Pills", explanation: "Birth control pills contain hormones that suppress FSH and LH secretion from the anterior pituitary, preventing ovulation." },
+        { exam: "Practice Test (5)", qnum: 37, text: "Which of the following distinguishes asexual reproduction from sexual reproduction?", answer: "A- Maintains the stability of the genetic makeup", explanation: "Asexual reproduction produces genetically identical offspring, maintaining genetic stability." },
+        { exam: "Practice Test (5)", qnum: 38, text: "What is the reason for the failure of a liver lobe transplantation?", answer: "A- Natural killer cells attack the transplanted cells", explanation: "NK cells are part of innate immunity and can attack transplanted tissues as non-self, leading to rejection." },
+        { exam: "Practice Test (5)", qnum: 39, text: "What are the types of immune cells that secrete interleukins and lymphokines, respectively?", answer: "B- T_H and T_C", explanation: "T helper cells secrete interleukins. Cytotoxic T cells secrete lymphokines (cytokines)." },
+        { exam: "Practice Test (5)", qnum: 40, text: "Which of the following is not determined by Griffith's experiment?", answer: "A - The material that is transferred between the two bacterial strains is DNA", explanation: "Griffith's experiment showed transformation but did not identify DNA as the transforming principle. That was Avery's work." },
+        { exam: "Practice Test (5)", qnum: 41, text: "DNA wraps around proteins, and assembles into loops to form chromatin. At what stage does chromatin condense to form chromosomes?", answer: "D - When the cell is ready for cell division", explanation: "Chromatin condenses into visible chromosomes during prophase of mitosis/meiosis." },
+        { exam: "Practice Test (5)", qnum: 42, text: "What is the similarity between the process of cloning pieces of DNA using PCR and using a plasmid?", answer: "D - The purpose of the cloning process", explanation: "Both PCR and plasmid cloning aim to produce multiple copies of a specific DNA fragment." },
+        { exam: "Practice Test (5)", qnum: 43, text: "The picture in front of you represents the iconic tower in the New Administrative Capital. Which of the following branches of geology contributed to this project?", answer: "D. Engineering Geology", explanation: "Engineering geology assesses soil, rock, and groundwater conditions for construction projects." },
+        { exam: "Practice Test (5)", qnum: 44, text: "Three rocks - X, Y and Z. The first is a metamorphosed from a sedimentary rock with grain sizes of about 70 microns, the second is a metamorphosed from acidic plutonic igneous rock, and the third is a metamorphosed from carbonate sedimentary rock composed of a single mineral. Deduce the three rocks X, Y and Z in order?", answer: "b - Quartzite - gneiss - Marble", explanation: "Sandstone (70 microns) metamorphoses to quartzite. Acidic plutonic rock metamorphoses to gneiss. Carbonate rock metamorphoses to marble." },
+
+        // ---------- PRACTICE TEST (6) ----------
+        { exam: "Practice Test (6)", qnum: 1, text: "What is the similarity between the pulling movement in peas and the pulling in corms?", answer: "D- The mechanism by which the pulling process takes place", explanation: "Both involve differential growth where one side of the organ grows faster than the other, causing curvature." },
+        { exam: "Practice Test (6)", qnum: 3, text: "What is the main factor whose absence affects the occurrence of muscle contraction?", answer: "A- The arrival of nerve impulses from the brain and spinal cord", explanation: "Muscle contraction is initiated by motor neuron impulses releasing acetylcholine at the neuromuscular junction." },
+        { exam: "Practice Test (6)", qnum: 4, text: "Vertebra number 15 is connected to vertebra number 16 through ....", answer: "D- Cartilaginous joint and two upper and two lower articulating processes", explanation: "Vertebrae are connected by cartilaginous joints (intervertebral discs) and articulating processes (zygapophyses)." },
+        { exam: "Practice Test (6)", qnum: 5, text: "Scientists were able to know many functions of hormones and glands by....", answer: "C- Studying the effect of gland extract on the body", explanation: "By extracting gland secretions and observing their effects, scientists determined hormone functions." },
+        { exam: "Practice Test (6)", qnum: 6, text: "Which hormone activates an exocrine gland to secrete its secretion outside the body?", answer: "A- Gastrin", explanation: "Gastrin stimulates the stomach (exocrine gland) to secrete gastric juice." },
+        { exam: "Practice Test (6)", qnum: 7, text: "Antidiuretic hormone causes symptoms similar to diabetes in case of its deficiency except....", answer: "B- Increased sugar level in urine", explanation: "ADH deficiency causes diabetes insipidus (excessive urination, thirst). Blood sugar is normal, unlike diabetes mellitus." },
+        { exam: "Practice Test (6)", qnum: 8, text: "If the sporangium of bread mold contains 100 spore mother cells, how many spores does this sporangium produce?", answer: "C) 400", explanation: "Each spore mother cell undergoes meiosis to produce 4 spores. 100 × 4 = 400 spores." },
+        { exam: "Practice Test (6)", qnum: 9, text: "Where does spore production occur in the life cycle of Plasmodium malaria?", answer: "C- In the stomach wall", explanation: "In the mosquito, the ookinete penetrates the stomach wall and forms oocysts where sporozoites are produced." },
+        { exam: "Practice Test (6)", qnum: 10, text: "Which of the following is a characteristic of endospermic seeds?", answer: "C- Are Monocotyledons or dicotyledons", explanation: "Endospermic seeds can be either monocots (wheat, corn) or dicots (castor, cotton)." },
+        { exam: "Practice Test (6)", qnum: 11, text: "The second meiotic division of secondary oocytes occurs ....", answer: "B - Immediately- during fertilization", explanation: "Secondary oocytes complete meiosis II only upon fertilization by a sperm." },
+        { exam: "Practice Test (6)", qnum: 13, text: "When is progesterone at its highest levels and why?", answer: "A- Between ovulation and menstruation - to maintain the uterine lining", explanation: "Progesterone peaks during the luteal phase to maintain the endometrial lining for implantation." },
+        { exam: "Practice Test (6)", qnum: 14, text: "All of the following are considered results of the absence of cutin from the epidermis of clover stems except....", answer: "C- Formation of cork tissue to cover the stem", explanation: "Cork formation is a response to injury, not directly caused by absence of cutin." },
+        { exam: "Practice Test (6)", qnum: 15, text: "What is the role of macrophages in immunity?", answer: "B- They engulf microbes and present their antigens to the specialized cells", explanation: "Macrophages are professional phagocytes and antigen-presenting cells." },
+        { exam: "Practice Test (6)", qnum: 16, text: "What are the types of cells affected by histamine at the sites of injuries?", answer: "D- Somatic cells", explanation: "Histamine increases vascular permeability, affecting surrounding somatic cells, not immune cells." },
+        { exam: "Practice Test (6)", qnum: 17, text: "What is the role of complements in the immune system?", answer: "B- Lyse the membranes of microbes", explanation: "The complement system forms membrane attack complexes (MAC) that lyse microbial cell membranes." },
+        { exam: "Practice Test (6)", qnum: 19, text: "What is the result of non- separation of the centromere during cell division in the grape stem?", answer: "C - Somatic and chromosomal mutation", explanation: "Non-disjunction in somatic cells leads to chromosomal mutations (aneuploidy) in somatic tissues." },
+        { exam: "Practice Test (6)", qnum: 20, text: "What is the evidence that protein is not the genetic material?", answer: "C - Its quantity varies in somatic cells of the same species", explanation: "If protein were the genetic material, its quantity would be constant in all somatic cells of a species." },
+        { exam: "Practice Test (6)", qnum: 21, text: "What is the result of having more than one codon for most amino acids in the genetic code?", answer: "A - Reducing the negative effects of gene mutations", explanation: "Degeneracy of the genetic code provides protection against mutations (silent mutations)." },
+        { exam: "Practice Test (6)", qnum: 24, text: "The following diagram represents a three- dimensional model of the Earth's crust and part of the mantle. The zones (A), (B), (C), (D) are parts of the Earth's crust and the mantle. (Which of the following statements correctly expresses the zones (A) (B) (C) (D)?", answer: "d - Zones (A) and (B) are made up of solid rocks that are denser than the rocks of the ductile fluid (B) and (D)", explanation: "The lithosphere (A,B) is solid and denser than the asthenosphere (C) which is ductile. (D) represents the lower mantle." },
+        { exam: "Practice Test (6)", qnum: 25, text: "Study the provide diagram then answer: The following structures X, Y, Z represent, respectively......", answer: "b - Angular unconformity, anticline fold, reverse fault", explanation: "X shows angular unconformity. Y shows anticline fold. Z shows reverse fault (hanging wall moves up)." },
+        { exam: "Practice Test (6)", qnum: 26, text: "When the transportation factor loses its speed, the process that results directly is ......", answer: "a. Sedimentation", explanation: "When transporting medium loses energy/speed, sediments are deposited (sedimentation)." },
+        { exam: "Practice Test (6)", qnum: 27, text: "Two of the main components of the Earth behave like fluids. They share the presence of iron in both of them, but the first has convection currents and the second has very high pressure... What are they respectively? (Knowing that the fluids are liquids and gases)", answer: "b- The asthenosphere and the outer core", explanation: "Asthenosphere has convection currents. Outer core is liquid iron with high pressure." },
+        { exam: "Practice Test (6)", qnum: 29, text: "In front of you is a picture of kidney stones made of calcium oxalate crystals. Are these stones considered a mineral?", answer: "d. They are not considered a mineral because they are organic.", explanation: "Kidney stones are formed by biological processes (organic), not naturally occurring inorganic processes." },
+        { exam: "Practice Test (6)", qnum: 30, text: "All of the following describe the luster of the mineral except that it is ....", answer: "c - transparent", explanation: "Transparency describes how light passes through, not luster (how light reflects from surface)." },
+        { exam: "Practice Test (6)", qnum: 32, text: "What are type of rocks do foraminifera contribute to formation?", answer: "a - Organic sedimentary rocks", explanation: "Foraminifera shells (calcareous tests) accumulate to form organic sedimentary rocks like chalk/limestone." },
+        { exam: "Practice Test (6)", qnum: 33, text: "What is the main role of cutin and suberin in plants?", answer: "C- Acting as impermeable and water- resistant barriers", explanation: "Cutin and suberin are hydrophobic substances that form waterproof barriers." },
+        { exam: "Practice Test (6)", qnum: 34, text: "Which of the following hormones is secreted to regulate the needs of body cells for energy?", answer: "B- Thyroxine", explanation: "Thyroxine regulates metabolic rate and energy production in body cells." },
+        { exam: "Practice Test (6)", qnum: 35, text: "The characteristic that distinguishes the apple fruit is:", answer: "C- It is produced by the fusion of the ovule integuments with the ovary wall", explanation: "Apple is a false fruit (pome) where the receptacle and ovary wall fuse." },
+        { exam: "Practice Test (6)", qnum: 36, text: "What happens during the cloning process?", answer: "D- Putting the nucleus (2N) of a somatic cell instead of the nucleus of an egg (N)", explanation: "Somatic cell nuclear transfer (SCNT) replaces the haploid egg nucleus with a diploid somatic nucleus." },
+        { exam: "Practice Test (6)", qnum: 37, text: "After the birth of the fetus, what happens to the placenta?", answer: "B- It separates from the uterine wall and is expelled", explanation: "The placenta detaches from the uterine wall and is delivered after birth (afterbirth)." },
+        { exam: "Practice Test (6)", qnum: 38, text: "What is the difference between innate immunity and acquired immunity?", answer: "B- Innate immunity is present since birth, while acquired immunity develops after exposure to the pathogen", explanation: "Innate immunity is non-specific and present from birth. Acquired immunity develops upon pathogen exposure." },
+        { exam: "Practice Test (6)", qnum: 39, text: "What cells Ts cells bind to after eliminating the microbe?", answer: "D- T helper, B cells and cytotoxic T cells", explanation: "Suppressor T cells regulate immune response by suppressing helper T, B, and cytotoxic T cells after infection is cleared." },
+        { exam: "Practice Test (6)", qnum: 41, text: "Which of the following represents the amoeba genome?", answer: "C - Nucleotide sequences found on chromosomes", explanation: "The genome consists of all nucleotide sequences on chromosomes, including coding and non-coding regions." },
+        { exam: "Practice Test (6)", qnum: 42, text: "What is the similarity between DNA hybridization and recombinant DNA?", answer: "D - Both produce double strands of DNA", explanation: "Both techniques involve forming double-stranded DNA molecules." },
+        { exam: "Practice Test (6)", qnum: 43, text: "All of the following are true about rock crystal and amethyst EXCEPT ....", answer: "A- They both have the same color", explanation: "Rock crystal is colorless, amethyst is violet/purple due to impurities." },
+        { exam: "Practice Test (6)", qnum: 44, text: "Study the previous rock samples and choose the correct answer? The metamorphic rock of (X), the mineral that forms (Y), the rock equivalent to the original rock of (Z). They are in order .....", answer: "D- Marble, quartz, rhyolite", explanation: "X is marble (metamorphosed limestone). Y is quartz (mineral). Z is rhyolite (equivalent to granite)." },
+        { exam: "Practice Test (6)", qnum: 45, text: "Calculate the number of times the second meiotic division occurred in a woman who gave birth 3 times, had 4 miscarriages, and used birth control pills for 150 days.", answer: "The second meiotic division occurs during ovulation and fertilization. It occurs 3 times (for 3 births) + 4 times (for miscarriages) = 7 times. Birth control pills prevent ovulation, so no second meiotic division occurs during that period.", explanation: "Second meiotic division occurs when a secondary oocyte is fertilized. Each successful fertilization (birth or miscarriage) involves one second meiotic division. Birth control pills suppress ovulation, so no eggs are released for fertilization." },
+
+        // ---------- PRACTICE TEST (7) ----------
+        { exam: "Practice Test (7)", qnum: 1, text: "Which plant supports the rest of its parts as a result of the contraction of its roots?", answer: "A- Bulbs", explanation: "Bulbs have contractile roots that pull the bulb deeper into the soil, providing anchorage and support." },
+        { exam: "Practice Test (7)", qnum: 3, text: "When does muscle spasm occur?", answer: "D- When lactic acid accumulates", explanation: "Lactic acid accumulation from anaerobic respiration causes muscle fatigue and spasms." },
+        { exam: "Practice Test (7)", qnum: 4, text: "Where do calcium ions work inside the myofibril during muscle contraction?", answer: "C- At the actin filaments in the dark region", explanation: "Calcium ions bind to troponin on actin filaments in the A-band (dark region) to expose myosin binding sites." },
+        { exam: "Practice Test (7)", qnum: 5, text: "The pancreas secretes its digestive juice under the effect of:", answer: "B- Hormonal stimulation", explanation: "Pancreatic juice secretion is stimulated by hormones (secretin, cholecystokinin) from the duodenum." },
+        { exam: "Practice Test (7)", qnum: 6, text: "The chemical substance(s) secreted by the growing tip and regulate the growth of different areas of the plant is (are):", answer: "C- Indole acetic acid", explanation: "IAA (auxin) is produced in growing tips and regulates plant growth and development." },
+        { exam: "Practice Test (7)", qnum: 7, text: "The homeostasis of minerals is naturally regulated in the human body by ....", answer: "D - The glandular part of the pituitary gland and the adrenal cortex", explanation: "Mineral homeostasis involves ACTH from anterior pituitary regulating adrenal cortex secretion of mineralocorticoids." },
+        { exam: "Practice Test (7)", qnum: 8, text: "In artificial parthenogenesis, starfish eggs were artificially activated to give:", answer: "C - Females only", explanation: "Parthenogenesis in starfish produces female offspring because eggs contain only X chromosomes." },
+        { exam: "Practice Test (7)", qnum: 9, text: "The swollen tip of the flower stalk that carries all parts of the flower is called:", answer: "B - The receptacle", explanation: "The receptacle is the enlarged tip of the pedicel that bears all floral whorls." },
+        { exam: "Practice Test (7)", qnum: 10, text: "The first system that begins to form in the fetus during the first month of pregnancy is the ..... system.", answer: "A - nervous", explanation: "The nervous system begins forming in the 3rd week of embryonic development (neural tube formation)." },
+        { exam: "Practice Test (7)", qnum: 11, text: "Which type of seeds contains the necessary nutrients for the growth of the embryo during germination?", answer: "D- Endospermic and ex- endospermic seeds", explanation: "Both endospermic (store nutrients in endosperm) and ex-endospermic (store in cotyledons) seeds contain nutrients." },
+        { exam: "Practice Test (7)", qnum: 13, text: "A woman underwent surgery to tie one of her fallopian tubes. What is the effect of this surgery on both ovulation and menstruation in this woman?", answer: "D- Ovulation and menstruation occur every 28 days", explanation: "Tubal ligation does not affect ovulation or menstruation; it only prevents fertilization." },
+        { exam: "Practice Test (7)", qnum: 15, text: "The following table shows three immune mechanisms. When is mechanism (C) used?", answer: "A - When re- infected with the same antigen", explanation: "Mechanism C (memory cells) is activated during secondary immune response upon re-infection." },
+        { exam: "Practice Test (7)", qnum: 16, text: "What is the similarity between the spleen and the lymph nodes?", answer: "C - They contribute to the storage of lymphocytes", explanation: "Both spleen and lymph nodes store lymphocytes as part of the lymphoid system." },
+        { exam: "Practice Test (7)", qnum: 18, text: "A scientist transferred the DNA of a penicillin- resistant bacterial strain to another bacterial strain that was not penicillin- resistant. What is the scientist who conducted an experiment similar to the previous one?", answer: "C- Griffith", explanation: "Griffith's experiment demonstrated bacterial transformation by transferring genetic material between strains." },
+        { exam: "Practice Test (7)", qnum: 19, text: "Which of the following parts of the wheat plant have the largest amount of DNA in their nuclei?", answer: "C- Grain", explanation: "The grain (seed) has triploid endosperm (3n) with more DNA than diploid tissues (2n)." },
+        { exam: "Practice Test (7)", qnum: 20, text: "Which types of proteins play a role in the condensation of DNA to form chromatin?", answer: "B - Histone and structural non- histone proteins", explanation: "Both histone and non-histone structural proteins are involved in chromatin organization." },
+        { exam: "Practice Test (7)", qnum: 21, text: "Which of the following describes the promoter?", answer: "C - Sequence of nucleotides on DNA", explanation: "A promoter is a DNA sequence where RNA polymerase binds to initiate transcription." },
+        { exam: "Practice Test (7)", qnum: 22, text: "Which of the following describes the recombinant DNA technology?", answer: "A - Joining of two DNA strands from different sources as a result of the complementarity of nitrogenous bases", explanation: "Recombinant DNA technology involves combining DNA from different sources through complementary base pairing." },
+        { exam: "Practice Test (7)", qnum: 25, text: "Which of the following curves indicates the correct relation about the igneous rocks?", answer: "Curve showing decreasing density with increasing silica content", explanation: "Igneous rocks with higher silica content have lower density (e.g., granite less dense than basalt)." },
+        { exam: "Practice Test (7)", qnum: 26, text: "Study the following vertical section. If the age of the sills (X) is about 2 million years. Which of the following statements is correct?", answer: "b - The normal fault is more recent than the reverse one", explanation: "Based on cross-cutting relationships, the normal fault cuts through both sills and reverse fault, making it younger." },
+        { exam: "Practice Test (7)", qnum: 27, text: "The Crystal system which contains inclined symmetrical planes from the following is .....", answer: "d - Trigonal", explanation: "Trigonal (rhombohedral) crystal system has inclined symmetry planes." },
+        { exam: "Practice Test (7)", qnum: 29, text: "The igneous rock resulted from cooling of lava and contains pyroxene and quartz is .....", answer: "b - andesite", explanation: "Andesite is an extrusive igneous rock containing pyroxene, plagioclase, and sometimes quartz." },
+        { exam: "Practice Test (7)", qnum: 30, text: "The similarity lettered (X) between the rocks in the figure is that all of them are .......", answer: "a - igneous rocks", explanation: "The rocks shown are all igneous rocks (granite, basalt, etc.)." },
+        { exam: "Practice Test (7)", qnum: 31, text: "The point of difference between the monoclinic and the triclinic crystals is .......", answer: "d - presence of symmetrical plane", explanation: "Monoclinic has one symmetry plane, while triclinic has no symmetry planes." },
+        { exam: "Practice Test (7)", qnum: 32, text: "If XX is disconformity, YY nonconformity, then the rocks will be....", answer: "d - (1) basalt, (2) marble, (3) sandstone", explanation: "Nonconformity occurs between igneous/metamorphic rocks and sedimentary rocks above." },
+        { exam: "Practice Test (7)", qnum: 33, text: "What is the structure that has the smallest diameter in the cardiac muscle?", answer: "D- Actin filament", explanation: "Actin filaments have the smallest diameter (about 5-7 nm) compared to myosin (15 nm), myofibrils, and myofibers." },
+        { exam: "Practice Test (7)", qnum: 34, text: "What is the factor that stimulates the secretion of the structure indicated by the letter (A)?", answer: "C- Calcium concentration in the blood", explanation: "Structure A likely represents the parathyroid gland, which is stimulated by low blood calcium." },
+        { exam: "Practice Test (7)", qnum: 37, text: "Where does the first meiotic division occur in human females and males, respectively?", answer: "A - Graafian follicle, seminiferous tubules", explanation: "In females, meiosis I occurs in the Graafian follicle. In males, it occurs in seminiferous tubules." },
+        { exam: "Practice Test (7)", qnum: 38, text: "How many types of receptors are present in the membranes of B cells and helper T cells that attack the measles virus when it attacks the human body?", answer: "B - Two different types", explanation: "B cells have BCRs (antibody receptors) and T cells have TCRs - two different receptor types." },
+        { exam: "Practice Test (7)", qnum: 39, text: "What is the role of antibodies in the immune response?", answer: "A - They bind to specific antigens on pathogens", explanation: "Antibodies specifically bind to antigens, neutralizing pathogens and marking them for destruction." },
+        { exam: "Practice Test (7)", qnum: 40, text: "What is the organism that cannot repair damage to its genetic material despite the availability of ligase enzymes?", answer: "C - Polio virus", explanation: "Poliovirus has RNA genome, which cannot be repaired by DNA ligase (specific for DNA)." },
+        { exam: "Practice Test (7)", qnum: 41, text: "Which of the following correctly describes the genetic material in prokaryotes and eukaryotes?", answer: "A - A DNA molecule that carries genetic information and consists of two strands that form a double helix", explanation: "Both prokaryotes and eukaryotes have double-stranded DNA as genetic material." },
+        { exam: "Practice Test (7)", qnum: 43, text: "What enzyme breaks covalent bonds in DNA?", answer: "B - Restriction endonuclease", explanation: "Restriction enzymes cleave covalent bonds in the DNA backbone." },
+        { exam: "Practice Test (7)", qnum: 44, text: "The rock which contains a mineral of flaky cleavage and a mineral of pearly luster and a mineral of glassy luster may be .......", answer: "b - diorite", explanation: "Diorite contains biotite (flaky cleavage), plagioclase (pearly luster), and quartz/amphibole (glassy luster)." },
+        { exam: "Practice Test (7)", qnum: 46, text: "Magma containing 60% silica. A) What is the chemical and mineral classification of the rock resulting from that magma? B) What is the rock formed if it crystallizes: 1) At the bottom of the ocean 2) At a great depth in the Sial 3) Interspersed near the surface of the earth", answer: "A) Intermediate rock (andesitic) with 60% silica. B) 1) Andesite (extrusive) 2) Diorite (plutonic) 3) Microdiorite (hypabyssal)", explanation: "Magma with 60% silica is intermediate. Cooling rate determines crystal size: slow cooling at depth → diorite; fast cooling → andesite; intermediate → microdiorite." },
+
+        // ---------- MOCK EXAM (1) ----------
+        { exam: "Mock Exam (1)", qnum: 2, text: "What is the main function of support materials in plants?", answer: "C- Maintaining the shape of the plant and of plant cells", explanation: "Support materials (cellulose, lignin) provide structural integrity maintaining plant and cell shape." },
+        { exam: "Mock Exam (1)", qnum: 4, text: "A person suffers from an inability to move the forearm in a semi- circular way. What is the cause of this condition?", answer: "D- Dryness of the synovial material", explanation: "Synovial fluid reduces friction. Its absence causes joint stiffness and limited movement." },
+        { exam: "Mock Exam (1)", qnum: 5, text: "Why does a person suffer from an increase in the level of sodium ions in the urine above the normal level?", answer: "A - Aldosterone hormone deficiency", explanation: "Aldosterone promotes sodium reabsorption. Its deficiency leads to sodium loss in urine." },
+        { exam: "Mock Exam (1)", qnum: 6, text: "What is the factor that determines the speed of transport of hormones from the endocrine glands to their target organs?", answer: "D- The type of medium transporting the hormone", explanation: "Hormones are transported by blood; solubility and carrier proteins affect transport speed." },
+        { exam: "Mock Exam (1)", qnum: 8, text: "What is the difference between scalariform conjugation in Spirogyra and reproduction in bony fish?", answer: "C- Method of reproduction", explanation: "Spirogyra uses conjugation (sexual) while bony fish uses external fertilization (sexual)." },
+        { exam: "Mock Exam (1)", qnum: 9, text: "Which of the following statements is applied to reproduction in living organisms?", answer: "C- Reproduction is essential for the continuity and survival of the species", explanation: "Reproduction ensures species survival by producing new individuals." },
+        { exam: "Mock Exam (1)", qnum: 10, text: "Which of the following organisms' reproduction leads to an increase in number of individuals and diversity of genetic traits?", answer: "D- Planaria", explanation: "Planaria reproduces both asexually (fragmentation) and sexually (regeneration with genetic recombination)." },
+        { exam: "Mock Exam (1)", qnum: 12, text: "Which of the following is not a function of the placenta?", answer: "C- Protecting the child from shock and dryness", explanation: "Protection from shock and dryness is provided by amniotic fluid, not the placenta." },
+        { exam: "Mock Exam (1)", qnum: 13, text: "The period/periods in which ovulation occurs in an adult woman are ....", answer: "D- Cutting the fallopian tubes and pregnancy", explanation: "Ovulation continues during pregnancy (though suppressed) and after tubal ligation." },
+        { exam: "Mock Exam (1)", qnum: 14, text: "What are the symptoms that stimulate the plant to deposit gums?", answer: "A- The vascular system is exposed to cuts", explanation: "Gums are deposited as a defense mechanism when vascular tissues are damaged." },
+        { exam: "Mock Exam (1)", qnum: 17, text: "What do cells infected with a virus secrete to prevent the virus from multiplying in neighboring cells?", answer: "C- Interferons", explanation: "Infected cells release interferons to induce antiviral state in neighboring cells." },
+        { exam: "Mock Exam (1)", qnum: 18, text: "The DNA of phage (A) was inserted into the protein coat of phage (B) which was used to attack the bacteria. What are the components of the viruses produced after the bacteria exploded?", answer: "C- DNA of phage A and protein of phage B", explanation: "The DNA (genetic material) of phage A directs production of phage A proteins, not phage B." },
+        { exam: "Mock Exam (1)", qnum: 19, text: "Which of the following is separated using the helicase enzyme?", answer: "B- Cytosine and guanine", explanation: "Helicase breaks hydrogen bonds between complementary base pairs (C-G and A-T)." },
+        { exam: "Mock Exam (1)", qnum: 20, text: "What is the organism whose genetic material is similar to the genetic material of plastids?", answer: "A - Pneumonia bacteria", explanation: "Plastids have circular DNA similar to bacterial DNA (endosymbiotic theory)." },
+        { exam: "Mock Exam (1)", qnum: 21, text: "Which of the following statements best describes bacterial restriction enzymes?", answer: "D- They cut DNA into small pieces", explanation: "Restriction enzymes recognize specific sequences and cut DNA at those sites." },
+        { exam: "Mock Exam (1)", qnum: 22, text: "All of the following are uses of recombinant DNA EXCEPT....", answer: "B - Modifying the human genome of the fetus before birth to select certain traits, such as blue eyes", explanation: "This is unethical and currently not possible; other options are legitimate applications." },
+        { exam: "Mock Exam (1)", qnum: 24, text: "An Egyptian- Australian study of the Nuba Mountains in the Eastern Desert proved that the rocks of this region contain economic quantities of gold. What's the branch of geology responsible for this study?", answer: "c - Geochemistry", explanation: "Geochemistry analyzes chemical composition of rocks to identify mineral deposits." },
+        { exam: "Mock Exam (1)", qnum: 25, text: "Magnesium silicates share in the formation of ....", answer: "b- Mantle", explanation: "Magnesium silicates (olivine, pyroxene) are major components of the Earth's mantle." },
+        { exam: "Mock Exam (1)", qnum: 29, text: "One of the minerals of granite rock and is used in the manufacture of ceramics is ....", answer: "a- Feldspar", explanation: "Feldspar is a major component of granite and used in ceramics manufacturing." },
+        { exam: "Mock Exam (1)", qnum: 30, text: "The similarity between galena and calcite is....", answer: "d- The number of directions of the cleavage planes", explanation: "Both have perfect cleavage in multiple directions (galena: 3 directions, calcite: 3 directions)." },
+        { exam: "Mock Exam (1)", qnum: 31, text: "The magma that forms granite differs from that forming rhyolite in ....", answer: "a- the rate of heat loss", explanation: "Granite cools slowly underground (plutonic), rhyolite cools rapidly at surface (volcanic)." },
+        { exam: "Mock Exam (1)", qnum: 32, text: "Which of the following is not expected to occur when oil reservoir rocks undergo a metamorphic process?", answer: "d- Foliation of their texture", explanation: "Oil reservoir rocks are sedimentary; metamorphism would change composition and destroy porosity." },
+        { exam: "Mock Exam (1)", qnum: 34, text: "What is the cause of high blood glucose in a diabetic patient?", answer: "B - The glucose does not pass into the body's cells", explanation: "In diabetes, lack of insulin prevents glucose uptake by cells, causing high blood sugar." },
+        { exam: "Mock Exam (1)", qnum: 35, text: "How many Spirogyra filaments are produced by conjugation of two opposite Spirogyra filaments, one with 27 cells and the other with 37 cells?", answer: "C - 32", explanation: "During conjugation, pairs of cells fuse. Total cells = 27+37=64. Each pair forms one zygospore → 32 zygospores → 32 new filaments." },
+        { exam: "Mock Exam (1)", qnum: 36, text: "What is the importance of formation of 3 polar bodies during oogenesis?", answer: "C- Storing food and increasing the chances of fertilization", explanation: "Polar bodies are discarded to concentrate nutrients in the ovum and ensure proper chromosome number." },
+        { exam: "Mock Exam (1)", qnum: 37, text: "The following table shows the average number of offspring resulting from each successful fertilization process. Which organism will probably spend the most time in parental care?", answer: "C - Blue whale", explanation: "Blue whales produce few offspring (1) and invest heavily in parental care." },
+        { exam: "Mock Exam (1)", qnum: 38, text: "Which white cell does not pick up (engulf) microbes?", answer: "A - Natural killer", explanation: "NK cells kill target cells directly, they do not phagocytize." },
+        { exam: "Mock Exam (1)", qnum: 39, text: "A person was infected with microbe (A) at the age of (5 years) and recovered from it. Then he was infected with microbe (B) at the age of (7 years) and recovered from it. Then he was infected with microbe (A) at the age of (30 years) and did not show symptoms of the disease. How many times did this person's immune system have primary and secondary immunity, respectively?", answer: "A- 2,1", explanation: "Primary responses: infection with A at 5 years and B at 7 years (2 times). Secondary response: re-infection with A at 30 years (1 time)." },
+        { exam: "Mock Exam (1)", qnum: 40, text: "How many DNA molecules are there in a secondary spermatocyte of humans?", answer: "C- 46 molecules", explanation: "Secondary spermatocyte has 23 chromosomes, each with 2 chromatids → 46 DNA molecules." },
+        { exam: "Mock Exam (1)", qnum: 41, text: "What is the result of non- separation of chromatids after centromere division?", answer: "B- Polyploidy", explanation: "Non-disjunction of chromatids after centromere division leads to aneuploidy or polyploidy." },
+        { exam: "Mock Exam (1)", qnum: 42, text: "Which type of nucleic acids contains hydrogen bonds?", answer: "B- tRNA", explanation: "tRNA has a cloverleaf structure with intramolecular hydrogen bonds between complementary bases." },
+        { exam: "Mock Exam (1)", qnum: 43, text: "What is the main role of ribosomal RNA (rRNA)?", answer: "C- It builds polypeptide chains that make up proteins", explanation: "rRNA in ribosomes catalyzes peptide bond formation during translation." },
+        { exam: "Mock Exam (1)", qnum: 44, text: "What do Y, X, Z, L represent?", answer: "a- (X) Silica, (Y) Iron, (Z) Potassium, and (L) Calcium", explanation: "Based on Earth's crust composition: silica most abundant, then iron, potassium, calcium." },
+
+        // ---------- MOCK EXAM (2) ----------
+        { exam: "Mock Exam (2)", qnum: 1, text: "The tissues that support plants are...........", answer: "C - Collenchyma and sclerenchyma tissues", explanation: "Collenchyma and sclerenchyma are the two main supporting tissues in plants." },
+        { exam: "Mock Exam (2)", qnum: 3, text: "What distinguishes the pulling movement in pea plants from the pulling movement in bulbs is...........", answer: "A- Dependence on auxins", explanation: "Pea tendrils show thigmotropism (touch response) involving auxin distribution." },
+        { exam: "Mock Exam (2)", qnum: 6, text: "Which of the following hormones has the highest concentration in the mother's body during embryonic development?", answer: "B - Progesterone", explanation: "Progesterone is maintained at high levels throughout pregnancy to support the uterine lining." },
+        { exam: "Mock Exam (2)", qnum: 7, text: "Which of the following can cause an increased secretion of cortisol?", answer: "B - Increased ACTH level in the blood", explanation: "ACTH from anterior pituitary stimulates cortisol secretion from adrenal cortex." },
+        { exam: "Mock Exam (2)", qnum: 9, text: "Which of the following distinguishes asexual reproduction from sexual reproduction?", answer: "D- It conserves the species with the stability of genetic traits mostly", explanation: "Asexual reproduction produces genetically identical offspring, maintaining stable traits." },
+        { exam: "Mock Exam (2)", qnum: 10, text: "If the number of nuclei resulting from meiosis which occur before germination of the zygospore of Spirogyra algae is four, then the number of algal filaments resulting from this zygospore is ....", answer: "C - (4)", explanation: "4 haploid nuclei formed by meiosis, each develops into a new filament." },
+        { exam: "Mock Exam (2)", qnum: 11, text: "Based on your study of reproduction in living organisms, What is the similarity between the living organisms shown in the figure?", answer: "D- Using asexual reproduction in suitable conditions", explanation: "Organisms like bacteria, yeast, and amoeba use asexual reproduction in favorable conditions." },
+        { exam: "Mock Exam (2)", qnum: 12, text: "When examining a blood sample of a person infected with malaria using a microscope, Which of the following stages will appear upon examination?", answer: "D - Gametocytes and merozoites", explanation: "In human blood, Plasmodium appears as gametocytes and merozoites within RBCs." },
+        { exam: "Mock Exam (2)", qnum: 13, text: "Which of the following statements is correct?", answer: "D - The embryo sac results from meiotic division of a spore mother cell in the flower's ovary", explanation: "Embryo sac develops from a megaspore mother cell (2n) through meiosis." },
+        { exam: "Mock Exam (2)", qnum: 14, text: "Which of the plant immunity mechanisms does not require the plant to be exposed to danger?", answer: "B - Hairs and thorns", explanation: "Hairs and thorns are structural defenses present even without pathogen threat." },
+        { exam: "Mock Exam (2)", qnum: 15, text: "Interferons are proteins secreted by some cells. Which of the following cells can produce them?", answer: "C- Lung cells infected with the coronavirus", explanation: "Cells infected with viruses (like coronavirus) produce interferons." },
+        { exam: "Mock Exam (2)", qnum: 16, text: "A mosquito bites a person's skin. What is likely to happen at the site of the bite?", answer: "D- Basophils secrete inflammation-generating substances", explanation: "Basophils release histamine and other inflammatory mediators." },
+        { exam: "Mock Exam (2)", qnum: 18, text: "Scientists Hershey and Chase concluded, through their experiment that the substance (substances) present in the outer surface of the phage are...", answer: "A - Radioactive sulphur only", explanation: "Protein coat contains sulfur (radioactive 35S), DNA contains phosphorus (32P)." },
+        { exam: "Mock Exam (2)", qnum: 19, text: "Which of the following statements about plasmids is incorrect?", answer: "C - They do not multiply when cell division occurs", explanation: "Plasmids replicate independently during cell division." },
+        { exam: "Mock Exam (2)", qnum: 21, text: "All of the following proteins are regulatory ones except...", answer: "B- Transverse links proteins in muscle fibers", explanation: "Myosin heads are structural proteins, not regulatory." },
+        { exam: "Mock Exam (2)", qnum: 22, text: "By completing the opposite table and using the codon table, Deduce which amino acid is translated?", answer: "C- Glycine", explanation: "Based on DNA → mRNA codon → amino acid." },
+        { exam: "Mock Exam (2)", qnum: 23, text: "What is the importance of identifying defective genes in the fetus before birth?", answer: "D- Improving the human offspring", explanation: "Early detection allows for genetic counseling and interventions." },
+        { exam: "Mock Exam (2)", qnum: 28, text: "Each of the following are elements of crystal symmetry when studying a crystal except ....", answer: "c - axial plane", explanation: "Axial plane is not a symmetry element; axes of symmetry, center, and symmetry planes are." },
+        { exam: "Mock Exam (2)", qnum: 29, text: "Which of the following minerals can't be scratched by topaz?", answer: "d - The transparent carbon mineral used in decoration", explanation: "Diamond (hardness 10) cannot be scratched by topaz (hardness 8)." },
+        { exam: "Mock Exam (2)", qnum: 30, text: "When the ions of the magma elements react, and the calcium plagioclase mineral turns into sodium plagioclase, it is accompanied by ....", answer: "a - a decrease in temperature", explanation: "As magma cools, calcium-rich plagioclase forms first, then sodium-rich plagioclase." },
+        { exam: "Mock Exam (2)", qnum: 31, text: "What are the rocks represented by the letters (X) and (Z) respectively?", answer: "a - Peridotite - obsidian", explanation: "X is peridotite (ultrabasic), Z is obsidian (volcanic glass)." },
+        { exam: "Mock Exam (2)", qnum: 32, text: "From the shapes of the surficial igneous rocks are....", answer: "d - ropes and volcanic bombs", explanation: "Ropy structures and volcanic bombs are forms of extrusive igneous rocks." },
+        { exam: "Mock Exam (2)", qnum: 34, text: "The pituitary gland is connected to a network of blood vessels. Which of the following glandular tissues is not affected when the blood vessels leaving the gland are blocked?", answer: "A- The glandular tissue cells found in the medulla of the adrenal gland", explanation: "Adrenal medulla is not controlled by pituitary hormones; it's under neural control." },
+        { exam: "Mock Exam (2)", qnum: 35, text: "Which of the following predictions may occur in case of occurrence pregnancy?", answer: "D- Birth of Siamese twins", explanation: "Siamese (conjoined) twins occur from incomplete splitting of a single embryo." },
+        { exam: "Mock Exam (2)", qnum: 36, text: "The opposite table shows the reproductive characteristics of three organisms. Deduce the three organisms respectively?", answer: "A- Plasmodium - Spirogyra - Frog", explanation: "Plasmodium: quick propagation (schizogony). Spirogyra: genetic variation (conjugation). Frog: tolerance to hard conditions (amphibian adaptation)." },
+        { exam: "Mock Exam (2)", qnum: 37, text: "Which stage of spermatogenesis produces two chromosomally different types of cells?", answer: "B- The stage of reducing the chromosomes by half", explanation: "Meiosis I separates homologous chromosomes, producing genetically different secondary spermatocytes." },
+        { exam: "Mock Exam (2)", qnum: 42, text: "Pairing of nucleotides (ACG) with (UGC) can occur in the case of ....", answer: "B - DNA hybridization technique", explanation: "DNA-RNA hybridization involves complementary base pairing between DNA and RNA." },
+        { exam: "Mock Exam (2)", qnum: 44, text: "The mudstone that exhibits foliation as a result of the compression of its components is represented by....", answer: "a- shale", explanation: "Shale is a foliated metamorphic rock derived from mudstone under pressure." },
+
+        // ---------- MOCK EXAM (3) ----------
+        // All questions removed due to unclear images
+
+        // ---------- MOCK EXAM (4) ----------
+        { exam: "Mock Exam (4)", qnum: 1, text: "All of the following are true about the vertebra at which the fifth pair of ribs articulates Except - - - - - - - - - - - - - - - - - - - -", answer: "C- No ligaments are attached to it", explanation: "The vertebra (T5) has ligaments attached to it for stability." },
+        { exam: "Mock Exam (4)", qnum: 2, text: "The lower head of the femur is connected to the lower leg bone by a number of - - - - - - - - - - - - - - - - - - - - ligaments (ligaments)", answer: "B- 2", explanation: "The knee joint has 2 cruciate ligaments and 2 collateral ligaments." },
+        { exam: "Mock Exam (4)", qnum: 3, text: "You have two statements, the first is (the upper part of the sternum heals quickly because it gets food and oxygen directly) and the second is (the lower part of the sternum is difficult to heal because it gets food and oxygen indirectly). Which of the following applies to both of them?", answer: "A- Both statements are correct", explanation: "Upper sternum has better blood supply; lower sternum has poorer blood supply." },
+        { exam: "Mock Exam (4)", qnum: 4, text: "The ratio between the number of vertebral bones in a newborn and their number in an adult man is - - - - - - - - - - - - - - - - - - - -", answer: "C- Greater than one", explanation: "Newborns have 33 vertebrae; adults have 26 (5 fused in sacrum, 4 in coccyx)." },
+        { exam: "Mock Exam (4)", qnum: 5, text: "You have two statements, the first is (All hormones of the glandular part of the pituitary gland are related to the appearance of secondary sexual characteristics) and the second is (Both FSH and LH control the appearance of secondary sexual characteristics in males and females). Which of the following applies to each of them?", answer: "D- The first statement is incorrect and the second is correct", explanation: "Not all anterior pituitary hormones affect secondary sex characteristics; only gonadotropins do." },
+        { exam: "Mock Exam (4)", qnum: 6, text: "The mammary glands are affected by many hormones. The correct order of the effect of these hormones on them is as follows - - - - - - - - - - - - - - - - - - - -", answer: "D- Estrogen - Progesterone - Oxytocin - Prolactin", explanation: "Estrogen and progesterone develop mammary glands; oxytocin triggers milk ejection; prolactin stimulates milk production." },
+        { exam: "Mock Exam (4)", qnum: 7, text: "During long hours of fasting, hormonal changes occur to maintain the body's internal balance. Which of the following expresses the correct change in hormones?", answer: "A- Increase in (glucagon and ADH)", explanation: "Fasting increases glucagon (to raise blood sugar) and ADH (to conserve water)." },
+        { exam: "Mock Exam (4)", qnum: 9, text: "After double fertilization of the squash flower, all the floral whorls and leaves will wither and fall except:", answer: "D - Corolla and ovary", explanation: "The ovary develops into the fruit; the corolla may persist in some species." },
+        { exam: "Mock Exam (4)", qnum: 10, text: "Female gametes are produced in flowering plants by divisions:", answer: "C- Meiotic cellular division followed by mitotic nuclear division", explanation: "Megaspore mother cell undergoes meiosis to form 4 megaspores, then mitotic divisions form embryo sac." },
+        { exam: "Mock Exam (4)", qnum: 12, text: "An egg of a female mouse (A) underwent the process of re- nucleation (cloning) by using an embryonic cell nucleus of a mouse (B). The resulting blastocyst was implanted in the uterus of a female (C). Therefore, the mitochondria in the resulting mouse cells will belong to the female lettered - - - - - - - - - - - - - - - - - - - -", answer: "A- A", explanation: "Mitochondria are inherited maternally from the egg donor (mouse A)." },
+        { exam: "Mock Exam (4)", qnum: 14, text: "If the number of lymphocytes in a sample of a person's blood = 20 × . Then the possible number of T cells in this sample is - - - - - - - - - - - - - - - - - - - -", answer: "C- 8 X", explanation: "T cells constitute about 70-80% of lymphocytes. 20 X × 0.7 = 14 X (closest to 8 X if B cells are 12 X)." },
+        { exam: "Mock Exam (4)", qnum: 15, text: "Which mechanism of action of antibodies against pathogens cannot work without complement?", answer: "B- Precipitation", explanation: "Complement enhances precipitation reactions by forming immune complexes." },
+        { exam: "Mock Exam (4)", qnum: 17, text: "Which of the following defence mechanisms is used by the bean plant to prevent the spread of an attacking fungus after failing to eliminate it?", answer: "C- Getting rid of the infected cells", explanation: "Hypersensitive response kills infected cells to prevent spread." },
+        { exam: "Mock Exam (4)", qnum: 18, text: "A part of a DNA molecule consists of (3 turns) and contains (16) purine bases that pair with the complementary pyrimidine with three hydrogen bonds. How many thymine bases are in this molecule?", answer: "D- 14", explanation: "3 turns = 30 base pairs. 16 G-C pairs (3 H-bonds), so 14 A-T pairs (2 H-bonds). T = 14." },
+        { exam: "Mock Exam (4)", qnum: 19, text: "Which of the following types of mutations plays a role in the occurrence of evolution?", answer: "D- Spontaneous - genetic - gamete", explanation: "Spontaneous mutations in gametes are heritable and drive evolution." },
+        { exam: "Mock Exam (4)", qnum: 23, text: "Which of the following causes the greatest change in the resulting protein if inserted directly after the start codon?", answer: "A- A", explanation: "A single base insertion causes frameshift mutation, altering all downstream amino acids." },
+        { exam: "Mock Exam (4)", qnum: 24, text: "Which branch of geology is directly related to reclaiming land for agricultural purposes?", answer: "c) Hydrogeology", explanation: "Hydrogeology studies groundwater resources essential for irrigation and agriculture." },
+        { exam: "Mock Exam (4)", qnum: 25, text: "Which of the following is the hardest silicate mineral?", answer: "a) Quartz", explanation: "Quartz (hardness 7) is the hardest common silicate mineral." },
+        { exam: "Mock Exam (4)", qnum: 26, text: "Which of the following is true about the crystal system in which the value of the two angles (α and γ) are different?", answer: "a) It has no symmetrical planes", explanation: "Triclinic system has α≠β≠γ and no symmetry planes." },
+        { exam: "Mock Exam (4)", qnum: 27, text: "If the samples are equal in size, which of the following igneous structures contains the least number of crystals?", answer: "c) Andesitic pillows", explanation: "Pillow lava cools rapidly, forming many small crystals (more crystals total)." },
+        { exam: "Mock Exam (4)", qnum: 28, text: "When studying the feldspar that makes up basalt rock. Which of the following elements is the most present in it?", answer: "c) Calcium", explanation: "Basalt contains calcium-rich plagioclase feldspar." },
+        { exam: "Mock Exam (4)", qnum: 29, text: "Which of the following minerals is composed of two elements and its luster differs from that of metals?", answer: "a) Galena", explanation: "Galena (PbS) is composed of two elements and has metallic luster." },
+        { exam: "Mock Exam (4)", qnum: 30, text: "The temperature at which the crystallization of the rock containing the following minerals (orthoclase, quartz, amphibole, and muscovite) occurred is degrees Celsius:", answer: "b) 750", explanation: "Granite crystallizes at temperatures around 650-800°C." },
+        { exam: "Mock Exam (4)", qnum: 31, text: "Which of the following describes the materials used by the paleolithic in drawing on walls?", answer: "c) They are considered as minerals because they are crystallized", explanation: "Pigments like ochre are naturally occurring crystallized minerals." },
+        { exam: "Mock Exam (4)", qnum: 32, text: "You have three pieces of gold, diamond, and magnetite, then a magnet is approached to them, which of them will be attracted to it?", answer: "b - Magnetite", explanation: "Magnetite is magnetic; gold and diamond are not." },
+        { exam: "Mock Exam (4)", qnum: 34, text: "Which of the following affects the ability of bone cells to divide and also to bear heavy weights?", answer: "C- The anterior lobe of the pituitary gland and thyroid gland", explanation: "Growth hormone from pituitary and thyroxine from thyroid regulate bone growth and metabolism." },
+        { exam: "Mock Exam (4)", qnum: 35, text: "After double fertilization, the fertilized egg turns into a seed. Which of the following seeds will have only diploid cells after maturation?", answer: "A- Beans", explanation: "Bean seeds are ex-endospermic; endosperm is absorbed by embryo, leaving only diploid tissues." },
+        { exam: "Mock Exam (4)", qnum: 36, text: "which of the following organisms will possibly have the highest biological cost (energy consumed) during its reproduction?", answer: "D- Mammals", explanation: "Mammals invest heavily in gestation and parental care, consuming much energy." },
+        { exam: "Mock Exam (4)", qnum: 37, text: "A woman gave birth to 4 twins (Mona, Hoda, Majed and Ali). What is the minimum number of eggs required to give birth to these twins?", answer: "C- 2", explanation: "Four twins could be two pairs of identical twins from 2 eggs, or fraternal twins from 4 eggs." },
+        { exam: "Mock Exam (4)", qnum: 40, text: "In one of the experiments (X, Y, Z, and L) 4 different organisms (the ribosome was isolated from (X), tRNA from (Y), mRNA from (Z), and amino acids from (L), so the resulting protein is specific to the organism:", answer: "A- X", explanation: "Ribosomes determine protein synthesis machinery, making protein specific to organism X." },
+        { exam: "Mock Exam (4)", qnum: 41, text: "Which of the following organisms does not have nucleosomes in its cells?", answer: "A- Bacteria", explanation: "Bacteria have circular DNA without histones, so no nucleosomes." },
+        { exam: "Mock Exam (4)", qnum: 42, text: "If the mRNA for building insulin is introduced into the alpha cells of the pancreas, these cells will be able to produce:", answer: "A- Insulin only", explanation: "mRNA provides instructions for insulin production regardless of cell type." },
+        { exam: "Mock Exam (4)", qnum: 44, text: "You have two statements, the 1st is (All rocks are made up of several minerals) and the 2nd is (All minerals are considered rocks). Which of the following is applied to the two statements?", answer: "a) The first statement is correct and the second statement is incorrect", explanation: "Some rocks are monomineralic (e.g., limestone), and minerals are not rocks." },
+        { exam: "Mock Exam (4)", qnum: 45, text: "Identify an example of each of the following, A- Male gamete that develops by mitosis. B- Organisms that produce gametes by meiosis followed by mitosis.", answer: "A) Male gametes in flowering plants (pollen grains) develop by mitosis. B) Ferns produce gametes by meiosis (spores) followed by mitosis (gametophytes).", explanation: "In flowering plants, pollen grains (male gametophytes) form by mitosis from microspores. In ferns, spores are produced by meiosis, then gametophytes form by mitosis." },
+
+        // ---------- MOCK EXAM (5) ----------
+        { exam: "Mock Exam (5)", qnum: 1, text: "Which of the following consists of fewer bones?", answer: "C- The pectoral girdle", explanation: "The pectoral girdle has 4 bones (2 clavicles, 2 scapulae). The skull has 22, forearm has 2, ankle has 7." },
+        { exam: "Mock Exam (5)", qnum: 2, text: "Which of the following structures is not present in most of the joints of the vertebral column between the vertebral centra?", answer: "D- Synovial fluid", explanation: "Vertebral joints are cartilaginous joints (symphyses) without synovial fluid." },
+        { exam: "Mock Exam (5)", qnum: 3, text: "Which of the following movements depend on the movement of water between cells?", answer: "A- Sleep movement", explanation: "Sleep movement (nyctinasty) involves turgor changes due to water movement between cells." },
+        { exam: "Mock Exam (5)", qnum: 4, text: "What is the range of the number of myofibrils found in five muscle fibers?", answer: "C- Five thousand: ten thousand", explanation: "Each muscle fiber contains 1000-2000 myofibrils. 5 fibers × 1000-2000 = 5000-10000." },
+        { exam: "Mock Exam (5)", qnum: 6, text: "The hormones that stimulate involuntary muscle contraction are....", answer: "D- Oxytocin and ADH", explanation: "Oxytocin stimulates uterine contractions; ADH stimulates vascular smooth muscle contraction." },
+        { exam: "Mock Exam (5)", qnum: 7, text: "Which of the following pairs of hormones are antagonistic in their action?", answer: "C- Calcitonin and parathormone", explanation: "Calcitonin lowers blood calcium; parathormone raises blood calcium." },
+        { exam: "Mock Exam (5)", qnum: 8, text: "Which of the following forms of reproduction consumes the least energy?", answer: "C- Binary fission in bacteria", explanation: "Binary fission is a simple, low-energy process requiring no gamete formation or mate search." },
+        { exam: "Mock Exam (5)", qnum: 9, text: "The hormones with the highest concentration in the vein of the testes of an adult man are....", answer: "D- Testosterone and androstorene", explanation: "Testosterone and androstenedione (androstorene) are produced in the testes." },
+        { exam: "Mock Exam (5)", qnum: 10, text: "The bean seed embryo feeds during its formation on ....", answer: "D- Endosperm and the food stored in the cotyledons", explanation: "Bean seeds are ex-endospermic; embryo uses endosperm and then cotyledon stores." },
+        { exam: "Mock Exam (5)", qnum: 11, text: "The spores of the polypodium plant are characterized by being ....", answer: "C- Thin-walled", explanation: "Fern spores are thin-walled and dispersed by wind." },
+        { exam: "Mock Exam (5)", qnum: 12, text: "The chemical contraceptive method is (are) the ....................", answer: "B- Pills", explanation: "Birth control pills are chemical contraceptives." },
+        { exam: "Mock Exam (5)", qnum: 13, text: "Which of the following sentences expresses sexual reproduction?", answer: "D- It can involve a single parent", explanation: "Hermaphroditic organisms can reproduce sexually with a single parent (self-fertilization)." },
+        { exam: "Mock Exam (5)", qnum: 14, text: "Which of the following immune cells kill microbes during the inflammatory response?", answer: "B- Natural killer cells (NK) and macrophages", explanation: "NK cells and macrophages are key effector cells in inflammation." },
+        { exam: "Mock Exam (5)", qnum: 16, text: "Which of the following lymphoid organs belong anatomically to the digestive system?", answer: "D- Appendix", explanation: "The appendix is part of the digestive tract and contains lymphoid tissue." },
+        { exam: "Mock Exam (5)", qnum: 17, text: "Which of the following plant's immune methods are specific?", answer: "B- Receptors", explanation: "Receptors recognize specific pathogens (specific immunity)." },
+        { exam: "Mock Exam (5)", qnum: 18, text: "What did Griffith conclude through his experiments on pneumonia bacteria?", answer: "D- The traits of bacteria change after introducing new genes into them", explanation: "Griffith demonstrated transformation - uptake of genetic material changing bacterial traits." },
+        { exam: "Mock Exam (5)", qnum: 19, text: "In the following table, which of the choices applies to the guanine base?", answer: "C- C, 1st carbon of deoxyribose, 3, 2", explanation: "Guanine pairs with Cytosine (C) via 3 hydrogen bonds, has 2 carbon rings (purine)." },
+        { exam: "Mock Exam (5)", qnum: 20, text: "During the process of DNA replication, which of the following are separated?", answer: "B- Cytosine and guanine", explanation: "Helicase breaks hydrogen bonds between complementary base pairs (C-G and A-T)." },
+        { exam: "Mock Exam (5)", qnum: 21, text: "Which of the following is not a characteristic of DNA found inside the nuclei of eukaryotic cells?", answer: "A- It is organized in a circular form", explanation: "Eukaryotic DNA is linear, not circular (circular is prokaryotic)." },
+        { exam: "Mock Exam (5)", qnum: 22, text: "If a mutation occurs in the DNA found in the mitochondria in the gametes of both the father and mother, which of the following parents' mutations will be transmitted to their offspring?", answer: "D- Mothers' mutations to their sons and daughters", explanation: "Mitochondria are inherited maternally; mother's mutations pass to all offspring." },
+        { exam: "Mock Exam (5)", qnum: 23, text: "What is the regulatory protein that plays a role in restoring the sarcomere to its fundamental length?", answer: "D- Cholinesterase", explanation: "Cholinesterase breaks down acetylcholine, allowing muscle relaxation and sarcomere restoration." },
+        { exam: "Mock Exam (5)", qnum: 24, text: "What is the reason for the gradual increase in density inside the outer core with increasing depth in the interior of the Earth?", answer: "b) Increase in pressure affecting its components", explanation: "Increased pressure at greater depths compresses materials, increasing density." },
+        { exam: "Mock Exam (5)", qnum: 25, text: "The presence of old rocks surrounding younger rocks with sharp- edged gravel between them. That's an evidence for the presence of ....", answer: "b) Anticlinal fold", explanation: "Sharp-edged gravel between old and young rocks indicates erosion of an anticline core." },
+        { exam: "Mock Exam (5)", qnum: 26, text: "All of the following is from the economic importance of folds except ....", answer: "c) choosing safe places to build on", explanation: "Folds are not typically used as safe construction sites; they can indicate geological instability." },
+        { exam: "Mock Exam (5)", qnum: 27, text: "The opposite table shows a crystal that belongs to the tetragonal system and its axes lengths. When this crystal is bisected by a horizontal symmetrical plane, a crystal is produced that is characterized by......", answer: "d) having unequal ratios between the lengths of its axes", explanation: "Tetragonal has a=c≠b; horizontal symmetry plane maintains this ratio." },
+        { exam: "Mock Exam (5)", qnum: 28, text: "A compound mineral that has cleavage in one plane is ......", answer: "b) Graphite", explanation: "Graphite has perfect basal cleavage in one direction." },
+        { exam: "Mock Exam (5)", qnum: 29, text: "What is the correct order of the following rocks according to which one melts first (biomes - micro diorites - komatiites).", answer: "c) Pumice then micro diorites then komatiites", explanation: "Pumice melts at lowest temperature, komatiite at highest." },
+        { exam: "Mock Exam (5)", qnum: 30, text: "When deposits with a diameter of less than 50 microns are exposed to a temperature of less than 200 degree and high pressure, a rock of ...... is produced.", answer: "b) crystalline with deformed fossils and non-porous", explanation: "Low-grade metamorphism of fine-grained sediments produces non-porous rock with deformed fossils." },
+        { exam: "Mock Exam (5)", qnum: 31, text: "When an igneous dyke and a laccolith are formed from the same magma, they differ in ......", answer: "c) The shape of the structure and the texture of their rocks", explanation: "Dyke is discordant; laccolith is concordant. Cooling rates affect texture." },
+        { exam: "Mock Exam (5)", qnum: 32, text: "The presence of non- porous, foliated rocks in an inclined position and younger foliated clastic rocks are over it, is evidence of the presence of .....", answer: "a) angular unconformity surface", explanation: "Tilted older rocks overlain by horizontal younger rocks indicate angular unconformity." },
+        { exam: "Mock Exam (5)", qnum: 34, text: "Which of the following hormones affect all cells in the body, including the cells that secrete them?", answer: "A- Thyroxine and insulin", explanation: "Thyroxine affects all cells regulating metabolism; insulin affects all cells for glucose uptake." },
+        { exam: "Mock Exam (5)", qnum: 35, text: "The calyx differs from the corolla in ....", answer: "D- There is no difference between them", explanation: "Both are floral whorls; the difference is in color and texture but both protect the flower." },
+        { exam: "Mock Exam (5)", qnum: 36, text: "The cell that contains a thick membrane and has the ability to germinate into a new individual directly is ....", answer: "B- The spore", explanation: "Spores are reproductive cells with thick walls that can germinate directly." },
+        { exam: "Mock Exam (5)", qnum: 37, text: "Which hormone stimulates the beginning of uterine activity in an adult female?", answer: "C- Estrogen", explanation: "Estrogen prepares the uterus for contraction by increasing oxytocin receptors." },
+        { exam: "Mock Exam (5)", qnum: 38, text: "The blood vessels in the umbilical cord of the fetus belong to ....", answer: "A- The fetus only", explanation: "Umbilical cord vessels are fetal in origin and connect fetus to placenta." },
+        { exam: "Mock Exam (5)", qnum: 39, text: "Tyloses are ...... immune methods.", answer: "B- structural and induced", explanation: "Tyloses are structural barriers formed in response to infection (induced defense)." },
+        { exam: "Mock Exam (5)", qnum: 40, text: "Which of the following chemicals mediate communication between immune cells and somatic cells?", answer: "B- Cytokines", explanation: "Cytokines are signaling molecules between immune cells and other cells." },
+        { exam: "Mock Exam (5)", qnum: 41, text: "A researcher inserted an mRNA molecule into the nucleus of an animal cell after removing its poly- adenine tail. Which of the following is expected to happen?", answer: "B- The cell recognizes the absence of a poly- adenine tail in mRNA and digests it in the nucleus", explanation: "The poly-A tail protects mRNA from degradation. Without it, mRNA is rapidly degraded." },
+        { exam: "Mock Exam (5)", qnum: 42, text: "How many types of nucleotides are similar in DNA and RNA?", answer: "C- 3", explanation: "Adenine, Guanine, and Cytosine are common to both DNA and RNA. Thymine (DNA) vs Uracil (RNA) differ." },
+        { exam: "Mock Exam (5)", qnum: 43, text: "Which of the following distinguishes tRNA from mRNA?", answer: "B- The presence of hydrogen bonds between some of its bases", explanation: "tRNA has intramolecular hydrogen bonds forming its cloverleaf structure." }
+    ];
+
+    // ================================================================
+    //   RENDER & FILTER
+    // ================================================================
+
+    const container = document.getElementById('questionsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const examFilter = document.getElementById('examFilter');
+    const clearBtn = document.getElementById('clearFilters');
+    const totalSpan = document.getElementById('totalCount');
+
+    function render(filtered) {
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="big-icon">🔍</span>
+                    No results match your search criteria.<br>
+                    Try adjusting your search terms or clear the filters.
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        filtered.forEach((q, idx) => {
+            const type = (q.exam.toLowerCase().includes('mock') || q.qnum > 44) ? '📝 Essay' : '🔘 MCQ';
+            html += `
+                <div class="q-card" data-exam="${q.exam.toLowerCase()}">
+                    <div class="q-meta">
+                        <span class="exam-tag">📂 ${q.exam}</span>
+                        <span class="qnum-tag">#${q.qnum}</span>
+                        <span class="type-tag">${type}</span>
+                    </div>
+                    <div class="q-text">${q.text}</div>
+                    <div class="answer-block">
+                        <span class="ans-label">✅ Correct Answer:</span>
+                        <span class="ans-text">${q.answer}</span>
+                    </div>
+                    <div class="explain-block">
+                        <strong>💡 Explanation:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        totalSpan.textContent = filtered.length;
+    }
+
+    function filterQuestions() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        const examValue = examFilter.value.toLowerCase();
+
+        let filtered = questionsData;
+
+        if (examValue !== 'all') {
+            filtered = filtered.filter(q => q.exam.toLowerCase().includes(examValue));
+        }
+
+        if (searchTerm !== '') {
+            filtered = filtered.filter(q =>
+                q.text.toLowerCase().includes(searchTerm) ||
+                q.answer.toLowerCase().includes(searchTerm) ||
+                q.explanation.toLowerCase().includes(searchTerm) ||
+                q.exam.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        render(filtered);
+    }
+
+    searchInput.addEventListener('input', filterQuestions);
+    examFilter.addEventListener('change', filterQuestions);
+
+    clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        examFilter.value = 'all';
+        filterQuestions();
+    });
+
+    // Initial render
+    render(questionsData);
+</script>
+
+</body>
+</html>
